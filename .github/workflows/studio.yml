@@ -20,7 +20,7 @@ jobs:
       - name: Install system and JS dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core libnss3 libgbm1 libasound2t64
+          sudo apt-get install -y ffmpeg fonts-noto-core libnss3 libgbm1 libasound2t64 libegl1 libgl1 libgl1-mesa-dri
           npm init -y
           npm install react@19 react-dom@19 remotion@4 @remotion/cli@4 @remotion/three@4 three @react-three/fiber@9 @react-three/rapier@2
           npm ls --depth=0
@@ -35,19 +35,19 @@ jobs:
           npx remotion render src/index.tsx Waraqa60 out/waraqa-60.mp4 --concurrency=1
       - name: Render Three.js and React Three Rapier scene
         run: |
-          npx remotion render src/index.tsx ThreePhysics out/three-physics.mp4 --concurrency=1 --gl=angle
+          npx remotion render src/index.tsx ThreePhysics out/three-physics.mp4 --concurrency=1 --gl=swangle
       - name: Verify outputs
         if: always()
         run: |
           set -e
           shopt -s nullglob
           videos=(out/*.mp4)
-          test "${#videos[@]}" -eq 3
           for v in "${videos[@]}"; do
             test -s "$v"
             ffprobe -v error -show_streams -show_format -of json "$v" > "$v.json"
             ffmpeg -v error -i "$v" -f null -
           done
+          test "${#videos[@]}" -eq 3
       - uses: actions/upload-artifact@v4
         if: always()
         with:
