@@ -110,7 +110,8 @@ jobs:
           ln -s "$PWD/plugin/skills/lemo-opuscar" "$HOME/.codex/skills/lemo-opuscar"
           test -s "$HOME/.codex/skills/lemo-opuscar/SKILL.md"
           sh plugin/skills/lemo-opuscar/scripts/setup.sh deps
-          echo "Core installer completed; animation not yet verified" > ../../out/lemo-status.txt
+          node core/render/video.mjs "$GITHUB_WORKSPACE/src/lemo" --fps 30 --workers 1 --size 1080x1920 --out "$GITHUB_WORKSPACE/out/lemo.mp4"
+          ffmpeg -v error -i "$GITHUB_WORKSPACE/out/lemo.mp4" -f null -
       - name: Install ShotCraft and test a template composition
         if: matrix.skill == 'shotcraft'
         run: |
@@ -122,6 +123,8 @@ jobs:
           npm install
           npx remotion browser ensure
           npx remotion compositions | tee ../../../out/shotcraft-compositions.txt
+          npx remotion render AiflPromo "$GITHUB_WORKSPACE/out/shotcraft.mp4" --frames=0-59 --concurrency=1
+          ffmpeg -v error -i "$GITHUB_WORKSPACE/out/shotcraft.mp4" -f null -
       - name: Install PixelFX and render a sprite sheet
         if: matrix.skill == 'pixelfx'
         run: |
@@ -166,3 +169,29 @@ jobs:
             out/*.json
             out/*.txt
             out/*.blend
+  blender-mcp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Test live local MCP round trip
+        env:
+          BLENDER_HOST: '127.0.0.1'
+          BLENDER_PORT: '9876'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb xauth libegl1 libgl1 libgl1-mesa-dri
+          mkdir -p out "$HOME/.config/blender/4.0/scripts/addons"
+          BLENDERMCP_ADDONS_DIR="$HOME/.config/blender/4.0/scripts/addons" uvx --python 3.11 mcp-for-blender install-addon
+          xvfb-run -a blender --factory-startup --python src/mcp_start.py > out/blender-mcp.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          uv run --no-project --with mcp --python 3.11 python src/mcp_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blender-mcp-check
+          path: out/
