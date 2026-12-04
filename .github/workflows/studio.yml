@@ -1,0 +1,165 @@
+name: WaraqaOffice Studio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  remotion:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install system and JS dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core libnss3 libgbm1 libasound2t64
+          npm init -y
+          npm install react@19 react-dom@19 remotion@4 @remotion/cli@4 @remotion/three@4 three @react-three/fiber@9 @react-three/rapier@2
+          npm ls --depth=0
+          npx remotion browser ensure
+      - name: Generate original score and detect beats
+        run: |
+          pip install librosa soundfile
+          python src/score.py
+      - name: Render bilingual samples
+        run: |
+          npx remotion render src/index.tsx Waraqa30 out/waraqa-30.mp4 --concurrency=1
+          npx remotion render src/index.tsx Waraqa60 out/waraqa-60.mp4 --concurrency=1
+      - name: Render Three.js and React Three Rapier scene
+        run: |
+          npx remotion render src/index.tsx ThreePhysics out/three-physics.mp4 --concurrency=1 --gl=angle
+      - name: Verify outputs
+        if: always()
+        run: |
+          set -e
+          for v in out/*.mp4; do
+            test -s "$v"
+            ffprobe -v error -show_streams -show_format -of json "$v" > "$v.json"
+            ffmpeg -v error -i "$v" -f null -
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: waraqa-remotion
+          path: |
+            out/
+            public/score.wav
+            package*.json
+            src/
+          if-no-files-found: warn
+  manim:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libcairo2-dev libpango1.0-dev ffmpeg fonts-noto-core
+          pip install manim
+          manim --version
+          mkdir -p out
+          manim --disable_caching --resolution 1080,1920 --fps 30 --media_dir media src/manim_scene.py Waraqa
+          find media -name Waraqa.mp4 -exec cp {} out/manim.mp4 \;
+          test -s out/manim.mp4
+          ffprobe -v error -show_streams -of json out/manim.mp4 > out/manim.json
+          ffmpeg -v error -i out/manim.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: waraqa-manim
+          path: out/
+  upstream-skills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        skill: [lemo, shotcraft, pixelfx]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core libnss3 libgbm1 libasound2t64
+          mkdir -p vendor out "$HOME/.codex/skills"
+      - name: Install Lemo Opuscar
+        if: matrix.skill == 'lemo'
+        run: |
+          git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar.git vendor/lemo
+          git -C vendor/lemo rev-parse HEAD > out/lemo-revision.txt
+          cd vendor/lemo
+          ln -s "$PWD/plugin/skills/lemo-opuscar" "$HOME/.codex/skills/lemo-opuscar"
+          test -s "$HOME/.codex/skills/lemo-opuscar/SKILL.md"
+          sh plugin/skills/lemo-opuscar/scripts/setup.sh deps
+          echo "Core installer completed; animation not yet verified" > ../../out/lemo-status.txt
+      - name: Install ShotCraft and test a template composition
+        if: matrix.skill == 'shotcraft'
+        run: |
+          git clone --depth 1 https://github.com/Vincentwei1021/video-shotcraft.git vendor/shotcraft
+          git -C vendor/shotcraft rev-parse HEAD > out/shotcraft-revision.txt
+          ln -s "$PWD/vendor/shotcraft" "$HOME/.codex/skills/video-shotcraft"
+          test -s vendor/shotcraft/SKILL.md
+          cd vendor/shotcraft/template
+          npm install
+          npx remotion browser ensure
+          npx remotion compositions | tee ../../../out/shotcraft-compositions.txt
+      - name: Install PixelFX and render a sprite sheet
+        if: matrix.skill == 'pixelfx'
+        run: |
+          git clone --depth 1 https://github.com/patch-gg/pixelfx.git vendor/pixelfx
+          git -C vendor/pixelfx rev-parse HEAD > out/pixelfx-revision.txt
+          ln -s "$PWD/vendor/pixelfx/skills/pixelfx" "$HOME/.codex/skills/pixelfx"
+          test -s "$HOME/.codex/skills/pixelfx/SKILL.md"
+          cd vendor/pixelfx
+          npm ci
+          node tools/render.mjs weather/cherry-blossoms --sheet
+          find . -path ./node_modules -prune -o -name '*.png' -mmin -10 -print > ../../out/pixelfx-files.txt
+          test -s ../../out/pixelfx-files.txt
+          tar -czf ../../out/pixelfx-render.tar.gz --files-from ../../out/pixelfx-files.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: skill-${{ matrix.skill }}
+          path: out/
+  blender:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+          mkdir -p out
+          blender --version
+          uvx --python 3.11 mcp-for-blender --help > out/mcp-help.txt
+          mkdir -p "$HOME/.config/blender/4.0/scripts/addons"
+          BLENDERMCP_ADDONS_DIR="$HOME/.config/blender/4.0/scripts/addons" uvx --python 3.11 mcp-for-blender install-addon
+          blender -b -t 2 --python src/blender_scene.py
+          ffmpeg -y -framerate 30 -i out/frame-%04d.png -c:v libx264 -pix_fmt yuv420p -vf scale=1080:1920 out/blender.mp4
+          ffprobe -v error -show_streams -of json out/blender.mp4 > out/blender.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: waraqa-blender
+          path: |
+            out/*.mp4
+            out/*.json
+            out/*.txt
+            out/*.blend
