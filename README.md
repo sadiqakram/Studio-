@@ -1,0 +1,4 @@
+# WaraqaOffice Motion Studio
+Cloud smoke tests and editable vertical animations. Open Actions to view runs and download artifacts. The repository is public; never upload customer material or secrets. Test results are per run, not permanent installations. A successful Blender render is not a successful MCP round trip. Lemo and ShotCraft install tests are not full animation certification. The sample artwork is a placeholder, not the official logo.
+
+Sources: https://github.com/lemomo-ai/lemo-opuscar | https://github.com/Vincentwei1021/video-shotcraft | https://github.com/patch-gg/pixelfx | https://github.com/ahujasid/mcp-for-blender | https://www.remotion.dev/docs | https://docs.manim.community | https://threejs.org | https://pmndrs.github.io/react-three-rapier | https://librosa.org | https://ffmpeg.org
