@@ -40,7 +40,10 @@ jobs:
         if: always()
         run: |
           set -e
-          for v in out/*.mp4; do
+          shopt -s nullglob
+          videos=(out/*.mp4)
+          test "${#videos[@]}" -eq 3
+          for v in "${videos[@]}"; do
             test -s "$v"
             ffprobe -v error -show_streams -show_format -of json "$v" > "$v.json"
             ffmpeg -v error -i "$v" -f null -
@@ -145,13 +148,13 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg
+          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libgl1-mesa-dri
           mkdir -p out
           blender --version
           uvx --python 3.11 mcp-for-blender --help > out/mcp-help.txt
           mkdir -p "$HOME/.config/blender/4.0/scripts/addons"
           BLENDERMCP_ADDONS_DIR="$HOME/.config/blender/4.0/scripts/addons" uvx --python 3.11 mcp-for-blender install-addon
-          blender -b -t 2 --python src/blender_scene.py
+          blender -b -t 2 --python-exit-code 1 --python src/blender_scene.py
           ffmpeg -y -framerate 30 -i out/frame-%04d.png -c:v libx264 -pix_fmt yuv420p -vf scale=1080:1920 out/blender.mp4
           ffprobe -v error -show_streams -of json out/blender.mp4 > out/blender.json
       - uses: actions/upload-artifact@v4

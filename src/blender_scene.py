@@ -2,7 +2,10 @@ import bpy, math
 from mathutils import Quaternion
 bpy.ops.wm.read_factory_settings(use_empty=True)
 s=bpy.context.scene
-s.render.engine='BLENDER_EEVEE'
+s.render.engine='CYCLES'
+s.cycles.device='CPU'
+s.cycles.samples=12
+s.cycles.use_denoising=True
 s.render.resolution_x=540
 s.render.resolution_y=960
 s.render.resolution_percentage=100
@@ -16,7 +19,7 @@ o=bpy.context.object
 o.scale=(1.3, .22, 1.7)
 bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
 bevel=o.modifiers.new('Soft edges','BEVEL'); bevel.width=.14; bevel.segments=6
-o.modifiers.new('Normals','WEIGHTED_NORMAL')
+
 m=bpy.data.materials.new('Sage'); m.diffuse_color=(.40,.51,.37,1); o.data.materials.append(m)
 for f,a in [(1,-.35),(30,.35)]:
     o.rotation_euler=(.1,0,a)
