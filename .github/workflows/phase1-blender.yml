@@ -22,11 +22,11 @@ jobs:
           github-token: ${{ github.token }}
           path: visual-out
       - name: Install Blender
-        run: sudo apt-get update -qq && sudo apt-get install -y blender python3-pil
+        run: sudo apt-get update -qq && sudo apt-get install -y blender python3-pil python3-numpy
       - name: Render existing models without reimporting from providers
         run: |
           mkdir -p qa
-          python3 - <<'PY'
+          /usr/bin/python3 - <<'PY'
           import json,subprocess,pathlib
           from PIL import Image
           catalog=json.load(open("visual-out/catalog.json"))
