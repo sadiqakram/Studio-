@@ -43,8 +43,13 @@ for pos,power,size in [((1,-2,3),1000,3),((-3,-1,2),550,4),((0,3,2),650,3)]:
 s.world=bpy.data.worlds.new("Waraqa warm studio");s.world.use_nodes=True
 s.world.node_tree.nodes.get("Background").inputs[0].default_value=(.6,.64,.56,1)
 s.world.node_tree.nodes.get("Background").inputs[1].default_value=.45
-s.render.engine='CYCLES';s.cycles.samples=24;s.cycles.use_denoising=False
+s.render.engine='CYCLES';s.cycles.samples=48;s.cycles.use_denoising=False
 s.render.resolution_x=540;s.render.resolution_y=960;s.render.resolution_percentage=100
+local=[cam.rotation_euler.to_matrix().transposed()@(p-center) for p in pts]
+w=max(p.x for p in local)-min(p.x for p in local)
+h=max(p.y for p in local)-min(p.y for p in local)
+cam.data.ortho_scale=max(w/(540/960),h)*1.22
+s.view_settings.exposure=-0.5
 s.render.image_settings.file_format='PNG';s.render.filepath=str(dest/(entry["id"]+".png"))
 s.render.film_transparent=False
 bpy.ops.render.render(write_still=True)
