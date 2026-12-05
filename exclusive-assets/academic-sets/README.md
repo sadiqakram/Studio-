@@ -12,3 +12,9 @@ Open the .blend and switch to Pose Mode on the named character rig. The 72-frame
 
 ## Remaining work
 Expand to ten genuinely different character rigs and eight environments only after evaluating these first two. Add close-up hand poses, facial controls, walking and seated actions, reusable character collections, more photographic environments, and a full authored motion graphic with scene-specific audio. Technical QA is not human aesthetic or listening approval.
+
+## Extract a character into a separate editable asset
+Use Blender's Outliner to select the armature and all its descendants; copy them together into an independent collection. The armature is the parent of each rigid mesh. Keep the action associated with the armature when appending. For production, these toy-like characters are suitable for miniature educational motion, while a separately validated CC0 skin rig is the alternative for naturally bending limbs.
+
+## Independent rig source
+The separate `character-sources/` importer selects the actual author-uploaded Quaternius Animated Human Low Poly archive (CC0), not an unofficial paid-source mirror. Legacy relative texture links are repaired using only the texture files inside that archive, then packed in the .blend. Verify the action and rendered poses before using it. This library is supplemental; no claim that all animations or clothing variants have been tested.
