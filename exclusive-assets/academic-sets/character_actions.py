@@ -39,7 +39,7 @@ def solve_arm(side,wrist,pole):
     local=rig.matrix_world.inverted()@Vector(wrist)
     a=rig.pose.bones[upper].head.copy();l1=rig.data.bones[upper].length;l2=rig.data.bones[fore].length
     d=local-a;dist=d.length
-    assert abs(l1-l2)+.002<dist<l1+l2-.002,("unreachable wrist",dist,l1,l2)
+    assert abs(l1-l2)+.002<dist<l1+l2-.002,("unreachable wrist",side,s.frame_current,dist,l1,l2)
     unit=d.normalized();base=(l1*l1-l2*l2+dist*dist)/(2*dist)
     off=math.sqrt(max(0,l1*l1-base*base))
     v=rig.matrix_world.inverted()@Vector(pole)-a;v=v-unit*v.dot(unit)
@@ -65,7 +65,7 @@ frames=90;s.frame_start=1;s.frame_end=frames;s.render.fps=30
 errors=[];tips=[];marks=[]
 if preset=="prestige":
     # Real contact with the page; use an original paper surface next to the licensed props.
-    rig.location=(.40,-.10,0)
+    rig.location=(.40,-.16,0)
     for o in s.objects:
         if o.name.startswith("Chair"):o.location.x+=1.45
         if o.name.startswith("CC0 Poly Haven binder_notebook"):o.location.x-=.43
@@ -82,7 +82,7 @@ if preset=="prestige":
         pts=[]
         for i in range(25):
             t=i/24
-            pts.append(Vector((.16+.31*t,-.54+row*.052+.011*math.sin(t*math.pi*8),page_z+.004)))
+            pts.append(Vector((.18+.25*t,-.51+row*.052+.011*math.sin(t*math.pi*8),page_z+.004)))
         paths.append(pts)
         cv=curve_stroke("Ink stroke "+str(row+1),pts);cv.bevel_factor_end=0
         start=7+row*25;end=start+21
@@ -94,7 +94,7 @@ if preset=="prestige":
     for f in range(1,frames+1):
         s.frame_set(f);bpy.context.view_layer.update()
         row=min(2,max(0,(f-7)//25));start=7+row*25;u=max(0,min(1,(f-start)/21))
-        tip=Vector((.16+.31*u,-.65+row*.052+.011*math.sin(u*math.pi*8),page_z+.004))
+        tip=Vector((.18+.25*u,-.65+row*.052+.011*math.sin(u*math.pi*8),page_z+.004))
         lift=.024 if f<7 or f>start+21 else 0
         if row<2 and f>start+21:
             blend=(f-start-21)/4
