@@ -1,0 +1,50 @@
+name: Waraqa Phase 1 Blender QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/phase1-blender.yml'
+      - 'quality-control/render_models.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: waraqa-visual-expansion
+          run-id: 47500207239
+          github-token: ${{ github.token }}
+          path: visual-out
+      - name: Install Blender
+        run: sudo apt-get update -qq && sudo apt-get install -y blender python3-pil
+      - name: Render existing models without reimporting from providers
+        run: |
+          mkdir -p qa
+          python3 - <<'PY'
+          import json,subprocess,pathlib
+          from PIL import Image
+          catalog=json.load(open("visual-out/catalog.json"))
+          models=[x for x in catalog if x["kind"]=="3d-model"]
+          assert len(models)==4
+          for x in models:
+              subprocess.run(["blender","-b","-t","4","--python-exit-code","1","--python","quality-control/render_models.py","--","visual-out",json.dumps(x),"qa"],check=True)
+              with Image.open("qa/"+x["id"]+".png") as im:
+                  assert im.size==(540,960)
+                  assert len(im.getcolors(256) or []) != 1
+          print("PASS: four models opened with mesh, materials, textures, rendered")
+          contact=Image.new("RGB",(1080,1920))
+          for i,x in enumerate(models):
+              contact.paste(Image.open("qa/"+x["id"]+".png").convert("RGB"),((i%2)*540,(i//2)*960))
+          contact.save("qa/contact.jpg",quality=90)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-blender-qa
+          path: qa/
