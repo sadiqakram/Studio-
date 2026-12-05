@@ -65,14 +65,14 @@ frames=90;s.frame_start=1;s.frame_end=frames;s.render.fps=30
 errors=[];tips=[];marks=[]
 if preset=="prestige":
     # Real contact with the page; use an original paper surface next to the licensed props.
-    rig.location=(.22,-.02,0)
+    rig.location=(.40,-.10,0)
     for o in s.objects:
         if o.name.startswith("Chair"):o.location.x+=1.45
         if o.name.startswith("CC0 Poly Haven binder_notebook"):o.location.x-=.43
         if o.name.startswith("CC0 Poly Haven stationery_supplies"):o.location.x+=.12
     page_z=.899
-    box("Open practice notebook",(.34,-.57,.889),(.49,.34,.022),paper)
-    for i in range(5):box("Notebook ruling",(.34,-.68+i*.052,page_z+.0005),(.43,.0018,.001),line,0)
+    box("Open practice notebook",(.34,-.45,.889),(.49,.34,.022),paper)
+    for i in range(5):box("Notebook ruling",(.34,-.57+i*.052,page_z+.0005),(.43,.0018,.001),line,0)
     # Pen is a separate reusable prop with a precise world-space tip.
     pen=rod("Animated pen barrel",(0,0,0),(0,0,.16),.009,metal)
     tip_obj=rod("Animated pen nib",(0,0,0),(0,0,.025),.004,gold)
@@ -82,18 +82,24 @@ if preset=="prestige":
         pts=[]
         for i in range(25):
             t=i/24
-            pts.append(Vector((.16+.31*t,-.65+row*.052+.011*math.sin(t*math.pi*8),page_z+.004)))
+            pts.append(Vector((.16+.31*t,-.54+row*.052+.011*math.sin(t*math.pi*8),page_z+.004)))
         paths.append(pts)
         cv=curve_stroke("Ink stroke "+str(row+1),pts);cv.bevel_factor_end=0
         start=7+row*25;end=start+21
         cv.keyframe_insert("bevel_factor_end",frame=start)
         cv.bevel_factor_end=1;cv.keyframe_insert("bevel_factor_end",frame=end)
+        for fc in cv.animation_data.action.fcurves:
+            for kp in fc.keyframe_points:kp.interpolation="LINEAR"
         marks.append(cv.name)
     for f in range(1,frames+1):
         s.frame_set(f);bpy.context.view_layer.update()
         row=min(2,max(0,(f-7)//25));start=7+row*25;u=max(0,min(1,(f-start)/21))
         tip=Vector((.16+.31*u,-.65+row*.052+.011*math.sin(u*math.pi*8),page_z+.004))
         lift=.024 if f<7 or f>start+21 else 0
+        if row<2 and f>start+21:
+            blend=(f-start-21)/4
+            tip=paths[row][-1].lerp(paths[row+1][0],blend)
+            lift=.038*math.sin(math.pi*blend)
         tip.z+=lift
         axis=Vector((-.025,.035,.153)).normalized()
         grip=tip+axis*.10
@@ -107,7 +113,7 @@ if preset=="prestige":
         tip_obj.location=tip+axis*.0125;tip_obj.rotation_euler=pen.rotation_euler
         for o in (pen,tip_obj):o.keyframe_insert("location",frame=f);o.keyframe_insert("rotation_euler",frame=f)
         tips.append([round(v,5) for v in tip])
-    shot_specs=[(1,(3.0,-5,3.1),(.25,-.20,1.06),2.45),(31,(1.45,-2.5,2.65),(.33,-.51,.97),1.05),(61,(2.8,-4.5,2.5),(.24,-.20,1.10),2.1)]
+    shot_specs=[(1,(3.0,-5,3.1),(.25,-.20,1.06),3.3),(31,(1.45,-2.5,2.65),(.33,-.45,.97),1.45),(61,(2.8,-4.5,2.5),(.24,-.20,1.10),2.9)]
     label="Writing practice"
 else:
     # Teaching beside the board, pointing towards its chart rather than through the wall.
@@ -121,7 +127,7 @@ else:
         # Left hand makes a compact accompanying explanatory gesture.
         errors.append(solve_arm("L",(-.34,.55,1.03+.18*k),(-.02,.40,1.10)))
         key_pose(f)
-    shot_specs=[(1,(2.5,-5,2.9),(-.65,.92,1.40),2.95),(31,(.5,-4,2.45),(-.93,1.02,1.55),2.0),(61,(2.0,-4.5,2.6),(-.64,.99,1.40),2.7)]
+    shot_specs=[(1,(2.5,-5,2.9),(-.65,.92,1.40),3.8),(31,(.5,-4,2.45),(-.93,1.02,1.55),2.6),(61,(2.0,-4.5,2.6),(-.64,.99,1.40),3.4)]
     label="Teaching explanation"
 assert max(errors)<.004,("IK mismatch",max(errors))
 assert rig.animation_data and rig.animation_data.action
