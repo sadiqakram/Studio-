@@ -1,4 +1,4 @@
-"""Frame-deterministic transition library for WaraqaOffice. Uses two RGB frames
+"""Frame-deterministic transition library for WaraqaOffice. Uses two BGR frames
 of identical size; p=0 is exactly A and p=1 exactly B. No external stock.
 """
 import numpy as np, cv2, math
@@ -23,7 +23,7 @@ def transition(a,b,p,name):
     yy,xx=np.ogrid[:h,:w]
     if name=="paper-wipe":
         # warm cream edge and soft paper shadow on moving diagonal
-        edge=q*(w+.18*h+80)-.18*h-40
+        edge=-.09*h-24+q*(w+.18*h+48)
         d=edge-xx+.18*(yy-h/2);m=np.clip((d+8)/16,0,1)
         out=blend(a,b,m)
         shadow=np.exp(-((d+12)/16)**2)*.17
