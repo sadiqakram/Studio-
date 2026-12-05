@@ -1,0 +1,24 @@
+name: Waraqa CC0 Skin Rig Test
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cc0-character.yml'
+      - 'exclusive-assets/character-sources/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy
+      - run: python3 exclusive-assets/character-sources/import_human.py
+      - run: blender -b -Y -t 4 --python-exit-code 1 --python exclusive-assets/character-sources/verify_human.py -- character-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cc0-skinned-human
+          path: character-out/
