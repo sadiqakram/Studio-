@@ -13,7 +13,7 @@ try{
  await page.waitForFunction(()=>window.ready||window.initError);
  assert.equal(await page.evaluate(()=>window.initError),undefined);
  for(let f=0;f<60;f++){
-  await page.evaluate(f=>window.clock.seek(f),f);
+  await page.evaluate(async f=>{window.clock.seek(f);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));},f);
   await page.screenshot({path:out+"/rgba/"+String(f).padStart(4,"0")+".png",omitBackground:true});
  }
 }finally{await browser.close();await server.close();}
