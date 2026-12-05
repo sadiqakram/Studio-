@@ -19,6 +19,6 @@ try {
  }
  assert.deepEqual(errors,[]);
  await writeFile(path.join(out,'render-report.json'),JSON.stringify({settings,errors,view:await page.evaluate(()=>window.inspect)},null,2));
- for(const name of ['index.html','scene.mjs','render.mjs','prepare.py','mix.py','BRIEF.md','settings.json','package.json','package-lock.json'])await copyFile(path.join(here,name),path.join(out,name));
+ for(const name of ['index.html','scene.mjs','render.mjs','prepare.py','mix.py','analyze_audio.py','CREDITS.md','AUDIO-NOTES.md','BRIEF.md','settings.json','package.json','package-lock.json'])await copyFile(path.join(here,name),path.join(out,name));
  await copyFile(path.join(here,'node_modules/three/LICENSE'),path.join(out,'THREE-LICENSE.txt'));
 } finally {await browser.close();await new Promise(r=>server.close(r));}

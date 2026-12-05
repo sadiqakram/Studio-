@@ -43,6 +43,10 @@ jobs:
           cd productions/shape-of-an-idea
           npm run render
           if [ "$(node -p "JSON.parse(require('fs').readFileSync('settings.json')).phase")" = film ]; then
+            sudo apt-get install -y python3-venv
+            python3 -m venv .venv
+            .venv/bin/pip install -q librosa==0.10.2.post1 numpy==1.26.4 soundfile==0.12.1
+            .venv/bin/python analyze_audio.py
             python3 mix.py
             ffmpeg -v error -i out/Waraqa-The-Shape-of-an-Idea.mp4 -f null -
             ffprobe -v error -show_streams -show_format -of json out/Waraqa-The-Shape-of-an-Idea.mp4 > out/video-metadata.json
@@ -55,9 +59,13 @@ jobs:
               im=Image.open(f);assert im.size==(1080,1920)
               im.resize((360,640),Image.Resampling.LANCZOS).save(q/f.name)
           PY
-          mkdir -p out/assets
-          cp assets/* out/assets/
-          cp ../../studio-runtime/runtime.mjs out/shared-runtime.mjs
+          cp assets/provenance.json out/
+          if [ "$(node -p "JSON.parse(require('fs').readFileSync('settings.json')).phase")" = film ]; then
+            mkdir -p out/editable/productions/shape-of-an-idea out/editable/studio-runtime
+            cp *.mjs *.py *.html *.md package*.json settings.json out/editable/productions/shape-of-an-idea/
+            cp -r assets out/editable/productions/shape-of-an-idea/
+            cp ../../studio-runtime/runtime.mjs out/editable/studio-runtime/
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
