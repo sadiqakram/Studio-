@@ -11,7 +11,7 @@ const center={display:'flex',alignItems:'center',justifyContent:'center'} as con
 const txt=(size:number,weight=700):React.CSSProperties=>({fontFamily:'"Noto Sans Arabic",Inter,sans-serif',fontSize:size,fontWeight:weight,lineHeight:1.65,unicodeBidi:'plaintext',letterSpacing:0});
 const Icon=({name,size=70,color=C.ink}:{name:string,size?:number,color?:string})=><div style={{width:size,height:size,backgroundColor:color,maskImage:'url('+staticFile('studio-assets/icons/'+name+'.svg')+')',maskSize:'contain',maskRepeat:'no-repeat',maskPosition:'center'}}/>;
 const Paper=({lines=6,accent=false}:{lines?:number,accent?:boolean})=><div style={{background:C.white,borderRadius:14,padding:25,border:'1px solid #A9BBA2',boxShadow:'0 12px 30px #304D4020'}}><div style={{height:24,width:'55%',background:C.olive,borderRadius:4}}>{null}</div>{Array.from({length:lines},(_,i)=><div key={i} style={{height:9,width:[88,75,92,61,84,46][i%6]+'%',background:accent&&i===2?C.peach:C.sage,borderRadius:4,marginTop:14}}/>)}</div>;
-const Model=({name,w=600}:{name:string,w?:number})=><Img src={staticFile('studio-assets/models/'+name+'.png')} style={{width:w,height:w*.75,objectFit:'contain',borderRadius:32}}/>;
+const Model=({name,w=600}:{name:string,w?:number})=><Img src={staticFile('studio-assets/models/'+name+'.png')} style={{width:w,height:w*1.20,objectFit:'cover',borderRadius:32}}/>;
 function Text({text,size=64,color=C.ink}:{text:string,size?:number,color?:string}){return <div dir="auto" style={{...txt(size),color,textAlign:'center',overflowWrap:'anywhere'}}>{text}</div>}
 function Scene({story,kind,preview=false}:{story:Story,kind:Kind,preview?:boolean}){
  const f=useCurrentFrame(),{fps}=useVideoConfig();const t=f/fps;
@@ -45,7 +45,7 @@ function Scene({story,kind,preview=false}:{story:Story,kind:Kind,preview?:boolea
  }
  return <AbsoluteFill style={{background:p.bg,color:p.fg,fontFamily:EN,overflow:'hidden'}}>{head}<div style={{position:'absolute',left:48,right:48,top:56,bottom:56,border:'1px solid '+p.accent,opacity:.35,borderRadius:30}}/>{content}<div style={{position:'absolute',left:84,right:84,bottom:180,display:'flex',gap:10}}>{Array.from({length:3},(_,i)=><div key={i} style={{height:7,flex:1,background:i<=bi?p.accent:p.panel,borderRadius:5}}/>)}</div><div style={{position:'absolute',left:84,right:84,bottom:115,fontFamily:EN,fontSize:25,fontWeight:650,color:p.fg}}>ACADEMIC / CREATIVE / DIGITAL</div></AbsoluteFill>
 }
-const choose=(kind:Kind):Story=>{const story=(bank as Story[]).find(s=>s.template===kind);if(!story)throw new Error(kind);return story};
+const choose=(kind:Kind):Story=>{const story=(bank as Story[]).find(s=>kind==='beforeafter'?s.id===18:s.template===kind);if(!story)throw new Error(kind);return story};
 function Reel({story,kind,preview=false}:{story:Story,kind:Kind,preview?:boolean}){return <AbsoluteFill><Audio src={staticFile('studio-assets/master.m4a')} volume={.95}/><Scene story={story} kind={kind} preview={preview}/></AbsoluteFill>}
 function BrandCard({format,story,slide=0}:{format:'cover'|'carousel'|'story'|'highlight',story:Story,slide?:number}){
  const {width,height}=useVideoConfig(),e=story.style==='Elegant',p=colors(e);
