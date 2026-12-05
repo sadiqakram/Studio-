@@ -1,0 +1,31 @@
+name: WaraqaOffice Visual Expansion
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'asset-library/visual_expansion.py'
+      - '.github/workflows/visual-expansion.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  curate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install validators
+        run: pip install Pillow
+      - name: Import curated visual assets and verify dependencies
+        run: python asset-library/visual_expansion.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: waraqa-visual-expansion
+          path: visual-out/
+          if-no-files-found: error
+      - name: Report incomplete downloads
+        run: python -c 'import json; r=json.load(open("visual-out/report.json")); assert not r["failures"], r["failures"]'
