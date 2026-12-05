@@ -10,3 +10,6 @@
 - Outro is well separated and legible; retain its hierarchy and exact wording.
 
 These are internal composition observations, not owner artistic approval.
+
+## Revision 2 — phone-size keyframes
+Opening word fully visible; headline and kicker clear of the sheet. Softened shadow and larger body copy improve material quality and readability. Retain Amiri. The outgoing camera move enlarged cropped words too aggressively; target the blank upper-left margin instead, carrying the peach rule toward the outro. The final card remains legible with a long hold.

@@ -36,18 +36,21 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-hosny-amiri fonts-noto-core fonts-inter python3-pil
           python3 productions/shape-of-an-idea/prepare.py
           cd productions/shape-of-an-idea
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Compose and render the benchmark
         run: |
           cd productions/shape-of-an-idea
-          npm run render
-          if [ "$(node -p "JSON.parse(require('fs').readFileSync('settings.json')).phase")" = film ]; then
+          if [ "$(node -p "JSON.parse(require('fs').readFileSync('settings.json')).analyzeAudio||false")" = true ]; then
             sudo apt-get install -y python3-venv
             python3 -m venv .venv
             .venv/bin/pip install -q librosa==0.10.2.post1 numpy==1.26.4 soundfile==0.12.1
             .venv/bin/python analyze_audio.py
+          fi
+          npm run render
+          if [ "$(node -p "JSON.parse(require('fs').readFileSync('settings.json')).phase")" = film ]; then
             python3 mix.py
+            python3 qa.py
             ffmpeg -v error -i out/Waraqa-The-Shape-of-an-Idea.mp4 -f null -
             ffprobe -v error -show_streams -show_format -of json out/Waraqa-The-Shape-of-an-Idea.mp4 > out/video-metadata.json
           fi

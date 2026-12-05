@@ -67,9 +67,10 @@ function seek(t) {
   arr[i+2]+=.08*Math.sin(u*Math.PI)*Math.sin(v*Math.PI)+.04*Math.sin(t*.5+v*2)*Math.sin(u*Math.PI);
  }
  geometry.attributes.position.needsUpdate=true;geometry.computeVertexNormals();
- paper.rotation.set(mix(-.2,.025,q)+lift*.22,mix(-.18,-.025,q)-lift*.45,mix(-.16,.025,q)-lift*.08);
- paper.position.set(mix(.5,0,q)-lift*1.5,mix(-1.7,-.55,q)-lift*.6,lift*5);
- paper.scale.setScalar(mix(.93,1,q)*(1+lift*3.6));
+ paper.rotation.set(mix(-.2,.025,q)+lift*.22,mix(-.18,-.025,q)-lift*.15,mix(-.16,.025,q)-lift*.02);
+ const scale=mix(.93,1,q)*(1+lift*3.6);
+ paper.position.set(mix(.5,0,q)*(1-lift)+1.5*lift*scale,mix(-1.7,-.55,q)*(1-lift)-2.33*lift*scale,lift*5);
+ paper.scale.setScalar(scale);
  const end=progress(t,16.4,17.4);ending.style.opacity=end;
  const intro=1-progress(t,3.45,4.15),second=progress(t,4.15,4.8)*(1-progress(t,13.6,14.5));
  headline.textContent=t<4.15?'تبدأ بفكرة.':'نمنح المعنى مساحته.';
