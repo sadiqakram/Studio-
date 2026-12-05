@@ -291,14 +291,14 @@
     "id": 19,
     "series": "Research",
     "style": "Everyday",
-    "hook": "شلون توثّق اقتباسك بـ APA 7؟",
+    "hook": "شلون توثّق اقتباس مباشر بـ APA 7؟",
     "title": "APA 7",
     "beats": [
-      "(Author, Year)",
-      "مثال للتوثيق عند إعادة الصياغة",
-      "للاقتباس المباشر: أضف الصفحة أو محدد الموضع."
+      "\"Quoted words\" (Author, Year, p. 12).",
+      "المؤلف، السنة، ورقم الصفحة",
+      "ماكو صفحات؟ استخدم محدّد موضع مناسب: (Author, Year, para. 3)."
     ],
-    "cta": "راجع دليل APA",
+    "cta": "مثال تدريبي؛ راجع دليل APA",
     "template": "document",
     "duration_seconds": 20,
     "ending": "أفكارك ويا ورقة تتحول حقيقة"
