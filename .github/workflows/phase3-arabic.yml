@@ -1,0 +1,46 @@
+name: Waraqa Phase 3 Arabic Typography
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'promo/src/arabic-motion.tsx'
+      - '.github/workflows/phase3-arabic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arabic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: promo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install shaping fonts and browser
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-inter libnss3 libgbm1 libasound2t64
+          fc-match "Noto Sans Arabic" | tee font-check.txt
+          npm install
+          npx remotion browser ensure
+      - name: Render and inspect mobile-size frames
+        run: |
+          mkdir -p arabic-out/qa
+          npx remotion render src/arabic-motion.tsx ArabicMotionQA arabic-out/ArabicMotionQA.mp4 --concurrency=2 --codec=h264 --crf=18
+          ffmpeg -v error -i arabic-out/ArabicMotionQA.mp4 -f null -
+          for sec in 2 5 8 11 14; do
+            ffmpeg -v error -ss "$sec" -i arabic-out/ArabicMotionQA.mp4 -frames:v 1 -vf scale=360:640 arabic-out/qa/frame-$sec.png
+          done
+          ffprobe -v error -show_streams -show_format -of json arabic-out/ArabicMotionQA.mp4 > arabic-out/metadata.json
+          cp font-check.txt arabic-out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase3-arabic-motion
+          path: |
+            promo/arabic-out/
+            promo/src/arabic-motion.tsx
