@@ -1,0 +1,197 @@
+{
+  "sources": [
+    {
+      "id": "storyset",
+      "name": "Storyset",
+      "types": "illustration",
+      "url": "https://storyset.com/",
+      "license_url": "https://storyset.com/faqs",
+      "policy": "select per project; free attribution required; no raw redistribution",
+      "mode": "manual"
+    },
+    {
+      "id": "lottiefiles",
+      "name": "LottieFiles",
+      "types": "animation",
+      "url": "https://lottiefiles.com/",
+      "license_url": "https://lottiefiles.com/page/license",
+      "policy": "select public animation and retain Lottie Simple License; check premium separately",
+      "mode": "manual"
+    },
+    {
+      "id": "svg-repo",
+      "name": "SVG Repo",
+      "types": "vector",
+      "url": "https://www.svgrepo.com/",
+      "license_url": "https://www.svgrepo.com/page/licensing/",
+      "policy": "check individual license; no bulk mirror",
+      "mode": "manual"
+    },
+    {
+      "id": "poly-haven",
+      "name": "Poly Haven",
+      "types": "3d texture hdri",
+      "url": "https://polyhaven.com/",
+      "license_url": "https://polyhaven.com/license",
+      "policy": "CC0 assets; respect API/site terms; choose individual downloads",
+      "mode": "manual"
+    },
+    {
+      "id": "envato",
+      "name": "Envato Elements",
+      "types": "templates illustration video sfx music",
+      "url": "https://elements.envato.com/",
+      "license_url": "https://help.elements.envato.com/hc/en-us/articles/360000628966-Envato-Elements-License",
+      "policy": "subscription and project registration; no raw public redistribution",
+      "mode": "licensed"
+    },
+    {
+      "id": "freesound",
+      "name": "Freesound",
+      "types": "sfx foley voices ambience",
+      "url": "https://freesound.org/",
+      "license_url": "https://freesound.org/help/faq/",
+      "policy": "prefer CC0; CC BY credit; reject NC; API commercial terms separate",
+      "mode": "manual"
+    },
+    {
+      "id": "mixkit",
+      "name": "Mixkit",
+      "types": "sfx music footage",
+      "url": "https://mixkit.co/",
+      "license_url": "https://mixkit.co/license/",
+      "policy": "check item and intended use; no raw library redistribution",
+      "mode": "manual"
+    },
+    {
+      "id": "pixabay",
+      "name": "Pixabay",
+      "types": "music sfx footage",
+      "url": "https://pixabay.com/music/",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "policy": "project use only; check content ID and restrictions",
+      "mode": "manual"
+    },
+    {
+      "id": "zapsplat",
+      "name": "Zapsplat",
+      "types": "sfx foley voices",
+      "url": "https://www.zapsplat.com/",
+      "license_url": "https://www.zapsplat.com/license-type/standard-license/",
+      "policy": "check tier attribution and project terms; no raw mirroring",
+      "mode": "manual"
+    },
+    {
+      "id": "opengameart",
+      "name": "OpenGameArt",
+      "types": "music sfx 2d 3d",
+      "url": "https://opengameart.org/",
+      "license_url": "https://opengameart.org/content/faq",
+      "policy": "individual CC0 or CC BY with credits; check item",
+      "mode": "manual"
+    },
+    {
+      "id": "kenney",
+      "name": "Kenney",
+      "types": "sfx voices jingles",
+      "url": "https://kenney.nl/assets",
+      "license_url": "https://kenney.nl/assets/interface-sounds",
+      "policy": "CC0 packs selected below",
+      "mode": "import"
+    },
+    {
+      "id": "lucide",
+      "name": "Lucide",
+      "types": "vector",
+      "url": "https://lucide.dev/icons/",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "policy": "ISC/MIT; retain notices",
+      "mode": "import"
+    },
+    {
+      "id": "heavenly",
+      "name": "Heavenly / ethereal SFX",
+      "types": "sfx voices ambience",
+      "url": "https://elements.envato.com/sound-effects/heavenly%2Bsound",
+      "license_url": "https://help.elements.envato.com/hc/en-us/articles/360000628966-Envato-Elements-License",
+      "policy": "search category only; exact named provider not identified",
+      "mode": "licensed"
+    },
+    {
+      "id": "youtube-audio",
+      "name": "YouTube Audio Library",
+      "types": "music sfx",
+      "url": "https://studio.youtube.com/",
+      "license_url": "https://support.google.com/youtube/answer/3376882",
+      "policy": "check individual track and attribution; verify intended platform",
+      "mode": "manual"
+    },
+    {
+      "id": "undraw",
+      "name": "unDraw",
+      "types": "illustration",
+      "url": "https://undraw.co/illustrations",
+      "license_url": "https://undraw.co/license",
+      "policy": "project use; no competing asset service or packs",
+      "mode": "manual"
+    }
+  ],
+  "packs": [
+    {
+      "id": "interface-sounds",
+      "type": "sfx",
+      "url": "https://kenney.nl/media/pages/assets/interface-sounds/fa43c1dd4d-1677589452/kenney_interface-sounds.zip",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "license": "CC0-1.0",
+      "author": "Kenney"
+    },
+    {
+      "id": "ui-audio",
+      "type": "sfx",
+      "url": "https://kenney.nl/media/pages/assets/ui-audio/490d233f68-1677590494/kenney_ui-audio.zip",
+      "source": "https://kenney.nl/assets/ui-audio",
+      "license": "CC0-1.0",
+      "author": "Kenney"
+    },
+    {
+      "id": "impact-sounds",
+      "type": "sfx",
+      "url": "https://kenney.nl/media/pages/assets/impact-sounds/87b4ddecda-1677589768/kenney_impact-sounds.zip",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "author": "Kenney"
+    },
+    {
+      "id": "sci-fi-sounds",
+      "type": "sfx",
+      "url": "https://kenney.nl/media/pages/assets/sci-fi-sounds/6b296f9ecf-1677589334/kenney_sci-fi-sounds.zip",
+      "source": "https://kenney.nl/assets/sci-fi-sounds",
+      "license": "CC0-1.0",
+      "author": "Kenney"
+    },
+    {
+      "id": "digital-audio",
+      "type": "sfx",
+      "url": "https://kenney.nl/media/pages/assets/digital-audio/216eac4753-1677590265/kenney_digital-audio.zip",
+      "source": "https://kenney.nl/assets/digital-audio",
+      "license": "CC0-1.0",
+      "author": "Kenney"
+    },
+    {
+      "id": "music-jingles",
+      "type": "music",
+      "url": "https://kenney.nl/media/pages/assets/music-jingles/f37e530b9e-1677590399/kenney_music-jingles.zip",
+      "source": "https://kenney.nl/assets/music-jingles",
+      "license": "CC0-1.0",
+      "author": "Kenney"
+    },
+    {
+      "id": "voiceover-pack",
+      "type": "voices",
+      "url": "https://kenney.nl/media/pages/assets/voiceover-pack/3f7f168698-1677589897/kenney_voiceover-pack.zip",
+      "source": "https://kenney.nl/assets/voiceover-pack",
+      "license": "CC0-1.0",
+      "author": "Kenney"
+    }
+  ]
+}
