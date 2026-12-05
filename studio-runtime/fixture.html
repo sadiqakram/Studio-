@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+#stage{position:absolute;inset:0;display:grid;place-items:center}
+#composition{position:relative;width:min(84vw,48vh);aspect-ratio:1}
+#lottie{position:absolute;inset:0}
+#dot{position:absolute;left:50%;top:50%;width:13%;aspect-ratio:1;background:#E6AD88;border-radius:50%;transform:translate(-50%,-50%)}
+#rule{position:absolute;top:82%;left:15%;height:1.5%;width:70%;background:#304D40;transform:scaleX(0);transform-origin:left center;border-radius:50px}
+</style><body><main id="stage"><div id="composition"><div id="lottie"></div><div id="dot"></div><div id="rule"></div></div></main>
+<script src="/node_modules/gsap/dist/gsap.min.js"></script><script src="/node_modules/lottie-web/build/player/lottie.min.js"></script>
+<script type="module">
+import {gsapTrack,lottieTrack,createFrameClock} from './runtime.mjs';
+import {animationData} from './fixture.mjs';
+try{
+ const g=gsapTrack(t=>{t.fromTo("#dot",{scale:.35,opacity:.2},{scale:1,opacity:1,duration:1.95,ease:"power3.inOut"},0);
+ t.fromTo("#rule",{scaleX:0},{scaleX:1,duration:1.95,ease:"power2.inOut"},0)});
+ const l=await lottieTrack(document.querySelector("#lottie"),animationData);
+ window.clock=createFrameClock({fps:30,tracks:[g,l]});
+ window.clock.seek(0); window.ready=true;
+}catch(e){window.initError=String(e);throw e;}
+</script></body></html>
