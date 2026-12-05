@@ -1,0 +1,42 @@
+name: Waraqa Transition Library
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'motion-library/transitions/**'
+      - '.github/workflows/transitions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: shot-teacher-close
+          run-id: 47508905803
+          github-token: ${{ github.token }}
+          path: teacher
+      - uses: actions/download-artifact@v4
+        with:
+          name: shot-research-desk
+          run-id: 47508905803
+          github-token: ${{ github.token }}
+          path: desk
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg python3-opencv python3-pil fonts-dejavu-core
+          mkdir -p inputs transition-out
+          cp teacher/preview.mp4 inputs/teacher.mp4
+          cp desk/preview.mp4 inputs/desk.mp4
+          /usr/bin/python3 motion-library/transitions/demo.py inputs transition-out
+          cp motion-library/transitions/*.py transition-out/
+          printf '%s\n' 'Original WaraqaOffice transition code and 3D shots. CC0 props: Poly Haven binder notebook and stationery supplies, https://polyhaven.com/' > transition-out/CREDITS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transition-lab
+          path: transition-out/
