@@ -1,0 +1,243 @@
+name: Waraqa Phases 4-7 Production
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'promo/src/reel-system.tsx'
+      - 'promo/src/arabic-components.tsx'
+      - 'content-calendar/content-bank.json'
+      - '.github/workflows/phase4-7-production.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase1-blender-qa
+          run-id: 47501677300
+          github-token: ${{ github.token }}
+          path: inputs/models
+      - uses: actions/download-artifact@v4
+        with:
+          name: waraqa-visual-expansion
+          run-id: 47500207239
+          github-token: ${{ github.token }}
+          path: inputs/visual
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase2-recorded-audio
+          run-id: 47501264952
+          github-token: ${{ github.token }}
+          path: inputs/audio
+      - uses: actions/download-artifact@v4
+        with:
+          name: waraqa-asset-library
+          run-id: 47499389398
+          github-token: ${{ github.token }}
+          path: inputs/library
+      - name: Select actual source assets and verify bank
+        run: |
+          mkdir -p selected/models selected/icons
+          cp inputs/models/book_encyclopedia_set_01.png selected/models/
+          cp inputs/visual/literary-archive/455040/artwork.jpg selected/archive.jpg
+          cp inputs/visual/literary-archive/455040/metadata.json selected/archive-metadata.json
+          cp inputs/audio/master.m4a selected/
+          cp inputs/audio/CREDITS.md selected/AUDIO-CREDITS.md
+          cp inputs/audio/cue-sheet.json selected/
+          for icon in book-open check-circle file-text graduation-cap message-circle; do
+            cp "inputs/library/visuals/lucide/$icon.svg" selected/icons/
+          done
+          cp inputs/library/visuals/lucide/LICENSE selected/icons/
+          printf '%s\n' 'Poly Haven, Book Encyclopedia Set 01, CC0: https://polyhaven.com/a/book_encyclopedia_set_01' 'The Met Open Access, see archive-metadata.json' > selected/VISUAL-CREDITS.md
+          python3 - <<'PY'
+          import json,collections,pathlib
+          rows=json.load(open('content-calendar/content-bank.json'))
+          assert len(rows)==60 and len({x['id'] for x in rows})==60 and len({x['hook'] for x in rows})==60
+          assert len({x['series'] for x in rows})==7
+          for x in rows:
+              assert len(x['beats'])==3 and x['ending']=='أفكارك ويا ورقة تتحول حقيقة'
+              assert all(str(y).strip() for y in [x['hook'],x['title'],x['cta'],*x['beats']])
+          pathlib.Path('selected/bank-report.json').write_text(json.dumps({'count':len(rows),'series':dict(collections.Counter(x['series'] for x in rows)),'styles':dict(collections.Counter(x['style'] for x in rows))},indent=2))
+          print('PASS 60 original script records: structure, unique hooks, slogan')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: selected-production-assets
+          path: selected/
+  previews:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: a
+            kinds: "kinetic split book document beforeafter"
+          - group: b
+            kinds: "bento timeline chart speech collage"
+    defaults:
+      run:
+        working-directory: promo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: selected-production-assets
+          path: promo/public/studio-assets
+      - name: Prepare fonts and code
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-inter libnss3 libgbm1 libasound2t64
+          cp ../content-calendar/content-bank.json src/
+          npm install
+          npx remotion browser ensure
+          mkdir -p previews/qa
+      - name: Render five distinct six-second samples
+        run: |
+          set -e
+          for kind in ${{ matrix.kinds }}; do
+            npx remotion render src/reel-system.tsx Preview-$kind previews/$kind.mp4 --concurrency=3 --codec=h264 --crf=18
+            ffmpeg -v error -i previews/$kind.mp4 -f null -
+            ffprobe -v error -show_streams -show_format -of json previews/$kind.mp4 > previews/$kind.json
+            python3 -c 'import json,sys; x=json.load(open(sys.argv[1])); v=next(s for s in x["streams"] if s["codec_type"]=="video"); assert (v["width"],v["height"])==(1080,1920) and abs(float(x["format"]["duration"])-6)<.2; assert any(s["codec_type"]=="audio" for s in x["streams"])' previews/$kind.json
+            ffmpeg -v error -ss 2.6 -i previews/$kind.mp4 -frames:v 1 -vf scale=360:640 previews/qa/$kind.png
+            ffmpeg -v error -ss 5.5 -i previews/$kind.mp4 -frames:v 1 -vf scale=360:640 previews/qa/$kind-end.png
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase4-preview-${{ matrix.group }}
+          path: |
+            promo/previews/
+            promo/src/reel-system.tsx
+            promo/src/arabic-components.tsx
+            promo/src/content-bank.json
+  identity:
+    needs: [prepare,previews]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: promo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: selected-production-assets
+          path: promo/public/studio-assets
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y fonts-noto-core fonts-inter libnss3 libgbm1 libasound2t64
+          cp ../content-calendar/content-bank.json src/
+          npm install
+          npx remotion browser ensure
+          mkdir -p identity-out
+      - name: Export both visual tracks
+        run: |
+          for id in 11 18; do
+            for type in Cover Story Highlight; do
+              npx remotion still src/reel-system.tsx $type-$id identity-out/$type-$id.png
+            done
+            for slide in 0 1 2 3; do
+              npx remotion still src/reel-system.tsx Carousel-$id-$slide identity-out/Carousel-$id-$slide.png
+            done
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import struct
+          files=list(Path("identity-out").glob("*.png"))
+          assert len(files)==14,len(files)
+          for p in files:
+              w,h=struct.unpack(">II",p.read_bytes()[16:24])
+              assert (w,h)==((1080,1080) if p.name.startswith("Highlight") else (1080,1350) if p.name.startswith("Carousel") else (1080,1920))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase5-instagram-identity
+          path: |
+            promo/identity-out/
+            promo/src/reel-system.tsx
+            promo/src/arabic-components.tsx
+            promo/src/content-bank.json
+  bank:
+    needs: [prepare,identity]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: selected-production-assets
+          path: selected
+      - run: |
+          mkdir -p bank-out
+          cp content-calendar/content-bank.json selected/bank-report.json bank-out/
+          python3 - <<'PY'
+          import json,csv
+          rows=json.load(open('bank-out/content-bank.json'))
+          with open('bank-out/content-bank.csv','w',encoding='utf-8-sig',newline='') as f:
+              w=csv.writer(f);w.writerow(['ID','Series','Style','Hook','Title','Beat 1','Beat 2','Beat 3','CTA','Template','Ending'])
+              for x in rows:w.writerow([x['id'],x['series'],x['style'],x['hook'],x['title'],*x['beats'],x['cta'],x['template'],x['ending']])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase6-content-bank
+          path: bank-out/
+  production:
+    needs: [prepare,previews,identity,bank]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [11,18]
+    defaults:
+      run:
+        working-directory: promo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: selected-production-assets
+          path: promo/public/studio-assets
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-noto-core fonts-inter libnss3 libgbm1 libasound2t64
+          cp ../content-calendar/content-bank.json src/
+          npm install
+          npx remotion browser ensure
+          mkdir -p production-out/qa
+      - name: Render full branded video and verify
+        run: |
+          v=production-out/Waraqa-${{ matrix.id }}.mp4
+          npx remotion render src/reel-system.tsx Production-${{ matrix.id }} "$v" --concurrency=3 --codec=h264 --crf=17
+          ffmpeg -v error -i "$v" -f null -
+          ffprobe -v error -show_streams -show_format -of json "$v" > production-out/metadata.json
+          python3 -c 'import json; x=json.load(open("production-out/metadata.json")); v=next(s for s in x["streams"] if s["codec_type"]=="video"); assert (v["width"],v["height"])==(1080,1920); assert abs(float(x["format"]["duration"])-20)<.2; assert any(s["codec_type"]=="audio" for s in x["streams"])'
+          for sec in 1 5 9 13 18 19; do ffmpeg -v error -ss "$sec" -i "$v" -frames:v 1 -vf scale=360:640 production-out/qa/frame-$sec.png; done
+          ffmpeg -hide_banner -i "$v" -af loudnorm=I=-16:TP=-1.5:LRA=8:print_format=json -f null - 2>production-out/loudness.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase7-production-${{ matrix.id }}
+          path: |
+            promo/production-out/
+            promo/src/reel-system.tsx
+            promo/src/arabic-components.tsx
+            promo/src/content-bank.json
+            promo/public/studio-assets/
+            promo/package*.json
