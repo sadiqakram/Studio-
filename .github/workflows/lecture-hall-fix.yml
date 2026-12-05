@@ -1,0 +1,33 @@
+name: Waraqa Lecture Hall Visual Fix
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lecture-hall-fix.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: academic-set-prestige
+          run-id: 47507470785
+          github-token: ${{ github.token }}
+          path: prior
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy
+          mkdir -p asset-out
+          blender -b -t 4 --python-exit-code 1 --python exclusive-assets/expanded-collection/build_collection.py -- prior asset-out environment lecture
+          python3 -c 'import json; r=json.load(open("asset-out/report.json")); assert not r["missing_textures"] and r["mesh_count"]>10'
+          cp exclusive-assets/expanded-collection/build_collection.py asset-out/
+          cp exclusive-assets/academic-sets/build_sets.py asset-out/shared-rig-source.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lecture-corrected
+          path: asset-out/
