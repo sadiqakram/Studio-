@@ -31,13 +31,14 @@ const back=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:'#F6EFE
 back.castShadow=true;paper.add(back);
 const headline=document.querySelector('#headline'),kicker=document.querySelector('#kicker'),service=document.querySelector('#service'),ending=document.querySelector('#ending');
 for(const el of [headline,service,document.querySelector('#slogan'),document.querySelector('#end-brand')])el.style.fontFamily=face;
-let paintKey='';
+let paintKey='',inkAlpha=1;
 function text(s,x,y,size,alpha=1,align='right',family=face) {
- ctx.save();ctx.globalAlpha=clamp(alpha);ctx.fillStyle='#304D40';ctx.font=size+'px '+family;ctx.textAlign=align;ctx.direction=family==='Inter'?'ltr':'rtl';ctx.fillText(s,x,y);ctx.restore();
+ ctx.save();ctx.globalAlpha=clamp(alpha)*inkAlpha;ctx.fillStyle='#304D40';ctx.font=size+'px '+family;ctx.textAlign=align;ctx.direction=family==='Inter'?'ltr':'rtl';ctx.fillText(s,x,y);ctx.restore();
 }
 function paint(t) {
  const unfold=progress(t,3.6,7.0),reveal=progress(t,.2,1.8),body=progress(t,6.8,7.8);
- const k=[unfold,reveal,body].map(x=>x.toFixed(4)).join('/');
+ const k=t.toFixed(4);
+ inkAlpha=1-progress(t,14.8,15.8);
  if(k===paintKey)return;paintKey=k;
  ctx.globalAlpha=1;ctx.fillStyle='#F6EFE3';ctx.fillRect(0,0,1536,2176);
  ctx.save();ctx.globalAlpha=.14;ctx.globalCompositeOperation='multiply';ctx.drawImage(paperImage,0,0,1536,2176);ctx.restore();
@@ -84,7 +85,7 @@ function seek(t) {
   const el=document.getElementById(id);el.style.opacity=eq;el.style.transform='translateY('+(24*(1-eq))+'px)';
  }
  renderer.render(scene,camera);
- window.inspect={time:t,face,renderer:renderer.info.render,headline:headline.textContent,slogan:document.querySelector('#slogan').textContent};
+ window.inspect={time:t,face,renderer:renderer.info.render,headline:headline.textContent,slogan:document.querySelector('#slogan').innerText.replace(/\s+/g,' ')};
 }
 window.clock=createFrameClock({fps:30,tracks:[{seek,destroy(){}}]});window.clock.seek(0);window.ready=true;
 } catch(e) {window.initError=String(e.stack||e);}

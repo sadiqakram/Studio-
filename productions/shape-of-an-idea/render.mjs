@@ -10,6 +10,7 @@ try {
  async function load(face='amiri'){await page.goto('http://127.0.0.1:'+server.address().port+'/productions/shape-of-an-idea/index.html?face='+face);await page.waitForFunction(()=>window.ready||window.initError,{timeout:60000});assert.equal(await page.evaluate(()=>window.initError),undefined);}
  async function shot(frame){await page.evaluate(async f=>{window.clock.seek(f);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));},frame);return await page.screenshot({type:'png'});}
  await load();
+ assert.equal(await page.evaluate(()=>window.inspect.slogan),'أفكارك ويا ورقة تتحول حقيقة');
  for(const t of (settings.reviewTimes||[.6,2.6,5.6,8.8,12.2,14.8,16.2,18.4,21.8]))await writeFile(path.join(out,'frame-'+t+'.png'),await shot(Math.round(t*30)));
  if(!settings.skipFontComparison){await load('noto');await writeFile(path.join(out,'font-noto.png'),await shot(264));await load();await writeFile(path.join(out,'font-amiri.png'),await shot(264));}
  if(settings.phase==='film'){

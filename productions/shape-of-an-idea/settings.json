@@ -1,15 +1,10 @@
 {
-  "phase": "keyframes",
-  "revision": 3,
+  "phase": "film",
+  "revision": 4,
   "duration": 23,
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "reviewTimes": [
-    14.8,
-    16.2,
-    17.2
-  ],
   "skipFontComparison": true,
   "analyzeAudio": true
 }

@@ -13,3 +13,6 @@ These are internal composition observations, not owner artistic approval.
 
 ## Revision 2 — phone-size keyframes
 Opening word fully visible; headline and kicker clear of the sheet. Softened shadow and larger body copy improve material quality and readability. Retain Amiri. The outgoing camera move enlarged cropped words too aggressively; target the blank upper-left margin instead, carrying the peach rule toward the outro. The final card remains legible with a long hold.
+
+## Revision 3 — transition review
+Redirecting the paper into the upper-left margin improved the exit, but a cropped edge of Arabic remained at 16.2 seconds. Fade printed lettering between 14.8 and 15.8 seconds, retaining the paper and peach rule. Also correct the texture update cache so sequential film frames finish every staggered text reveal; isolated keyframe seeking had hidden that issue. Render the complete sequence before delivery.
