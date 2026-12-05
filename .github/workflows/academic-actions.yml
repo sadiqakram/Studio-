@@ -1,0 +1,64 @@
+name: Waraqa Academic Action Library
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'exclusive-assets/academic-sets/character_actions.py'
+      - '.github/workflows/academic-actions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  action:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [prestige,everyday]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: academic-set-${{ matrix.preset }}
+          run-id: 47507470785
+          github-token: ${{ github.token }}
+          path: prior
+      - run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy python3-pil ffmpeg
+      - name: Render real writing or teaching action with camera cuts
+        run: |
+          mkdir -p action-out/motion
+          blender -b -t 4 --python-exit-code 1 --python exclusive-assets/academic-sets/character_actions.py -- prior action-out ${{ matrix.preset }}
+          ffmpeg -v error -y -framerate 30 -i action-out/motion/frame-%04d.png -c:v libx264 -crf 17 -pix_fmt yuv420p action-out/action-preview.mp4
+          ffmpeg -v error -i action-out/action-preview.mp4 -f null -
+          ffprobe -v error -show_format -show_streams -of json action-out/action-preview.mp4 > action-out/video-metadata.json
+          /usr/bin/python3 - <<'PY'
+          import json,pathlib
+          from PIL import Image
+          root=pathlib.Path("action-out")
+          r=json.loads((root/"report.json").read_text())
+          assert r["max_wrist_error_m"]<.004 and len(r["camera_shots"])==3 and len(r["stored_actions"])>=2
+          assert len(list((root/"motion").glob("*.png")))==90
+          if r["preset"]=="prestige": assert len(r["stroke_curves"])==3 and len(r["pen_tip_samples"])==9
+          sheet=Image.new("RGB",(1080,640))
+          for i,f in enumerate([15,42,72]):
+              im=Image.open(root/f"shot-{f:03d}.png").convert("RGB")
+              assert im.size==(540,960)
+              sheet.paste(im.resize((360,640),Image.Resampling.LANCZOS),(i*360,0))
+          sheet.save(root/"mobile-contact.jpg",quality=94)
+          m=json.loads((root/"video-metadata.json").read_text())
+          v=next(x for x in m["streams"] if x["codec_type"]=="video")
+          assert (v["width"],v["height"],v["r_frame_rate"])==(360,640,"30/1")
+          assert abs(float(m["format"]["duration"])-3)<.1
+          print("PASS: 90 rendered frames, 3 cameras, 2 stored actions, wrist targeting and decoded preview")
+          PY
+          rm -rf action-out/motion
+          cp exclusive-assets/academic-sets/character_actions.py action-out/
+          printf '%s\n' 'Original WaraqaOffice action and rig; reused Poly Haven CC0 binder_notebook and stationery_supplies. https://polyhaven.com/' > action-out/CREDITS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: academic-action-${{ matrix.preset }}
+          path: action-out/
+          if-no-files-found: error
