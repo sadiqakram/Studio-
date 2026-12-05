@@ -1,0 +1,107 @@
+name: Waraqa corrected audio and independent film QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/revision-qa.yml'
+      - 'promo/src/revision-films.tsx'
+      - 'sound-library/reel_audio.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase2-recorded-audio
+          run-id: 47501264952
+          github-token: ${{ github.token }}
+          path: sound-input
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - run: python3 sound-library/reel_audio.py sound-input revision-audio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revised-audio
+          path: |
+            revision-audio/
+            sound-library/reel_audio.py
+  timeline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: selected-production-assets
+          run-id: 47502678531
+          github-token: ${{ github.token }}
+          path: promo/public/studio-assets
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-noto-core fonts-inter libnss3 libgbm1 libasound2t64
+          cd promo
+          cp ../content-calendar/content-bank.json src/
+          npm install
+          npx remotion browser ensure
+          mkdir -p timeline-qa
+          npx remotion render src/reel-system.tsx Preview-timeline timeline-qa/Timeline-07.mp4 --concurrency=3 --codec=h264 --crf=18
+          ffmpeg -v error -i timeline-qa/Timeline-07.mp4 -f null -
+          ffmpeg -v error -ss 4.2 -i timeline-qa/Timeline-07.mp4 -frames:v 1 -vf scale=360:640 timeline-qa/mobile.png
+          ffprobe -v error -show_format -show_streams -of json timeline-qa/Timeline-07.mp4 > timeline-qa/metadata.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: timeline-template-qa
+          path: |
+            promo/timeline-qa/
+            promo/src/reel-system.tsx
+            promo/src/arabic-components.tsx
+            promo/src/content-bank.json
+  film:
+    needs: audio
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [18,11]
+    defaults:
+      run:
+        working-directory: promo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: revised-audio
+          path: audio-package
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-noto-core fonts-inter libnss3 libgbm1 libasound2t64
+          mkdir -p public/revision-audio revision-out/qa
+          cp ../audio-package/revision-audio/master-${{ matrix.id }}.m4a public/revision-audio/
+          cp ../audio-package/revision-audio/CREDITS.md revision-out/
+          npm install
+          npx remotion browser ensure
+      - name: Render public proof without private brand asset
+        run: |
+          v=revision-out/Reel-${{ matrix.id }}-proof.mp4
+          npx remotion render src/revision-films.tsx Revision-${{ matrix.id }} "$v" --concurrency=3 --codec=h264 --crf=17
+          ffmpeg -v error -i "$v" -f null -
+          ffprobe -v error -show_format -show_streams -of json "$v" > revision-out/metadata.json
+          python3 -c 'import json; x=json.load(open("revision-out/metadata.json")); v=next(s for s in x["streams"] if s["codec_type"]=="video"); assert (v["width"],v["height"],v["r_frame_rate"])==(1080,1920,"30/1"); assert abs(float(x["format"]["duration"])-22)<.2; assert any(s["codec_type"]=="audio" for s in x["streams"])'
+          for sec in 1 4 6 8 10 12 14 16 19 21; do ffmpeg -v error -ss "$sec" -i "$v" -frames:v 1 -vf scale=360:640 revision-out/qa/frame-$sec.png; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: revision-reel-${{ matrix.id }}
+          path: |
+            promo/revision-out/
+            promo/src/revision-films.tsx
+            promo/package*.json
+            promo/public/revision-audio/
