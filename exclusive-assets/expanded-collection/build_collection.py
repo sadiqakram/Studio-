@@ -191,9 +191,35 @@ else:
         attach(cube("Mortarboard",(0,0,1.96),(.48,.43,.045),ink,.012),"head")
         attach(rod("Tassel",(.20,-.13,1.98),(.22,-.15,1.77),.014,brass),"head")
         attach(ball("Tassel end",(.22,-.15,1.75),(.032,.025,.05),brass),"head")
+    # Distinct garment silhouettes, not just color swaps. Keep limbs on original bones.
+    if design=="student":
+        attach(torus("Hood collar",(0,.025,1.38),.106,.041,sage),"neck")
+    elif design=="librarian":
+        for side in [-1,1]:
+            attach(cube("Cardigan front panel",(side*.105,-.175,1.14),(.075,.035,.37),ink,.025),"spine")
+    elif design=="translator":
+        for side in [-1,1]:
+            attach(cube("Blazer lapel",(side*.08,-.184,1.26),(.055,.035,.21),olive,.012),"spine")
+        attach(rod("Microphone boom",(.24,-.06,1.65),(.11,-.23,1.58),.012,ink),"head")
+    elif design=="editor":
+        attach(cube("Editor vest",(0,-.173,1.15),(.26,.055,.31),ink,.045),"spine")
+    elif design=="lecturer":
+        for side in [-1,1]:
+            attach(cube("Suit lapel",(side*.09,-.184,1.25),(.064,.032,.23),wood,.010),"spine")
+        attach(cube("Pocket square",(.155,-.195,1.24),(.075,.016,.040),cream,.004),"spine")
+    elif design=="poet":
+        attach(torus("Rolled sweater collar",(0,0,1.38),.10,.035,peach),"neck")
+    elif design=="designer":
+        for side in [-1,1]:
+            attach(rod("Overall strap",(side*.14,-.176,1.35),(side*.12,-.176,1.00),.027,ink),"spine")
+        attach(cube("Overall bib",(0,-.18,1.06),(.28,.044,.22),ink,.022),"spine")
+    elif design=="graduate":
+        attach(cube("Graduation gown",(0,-.02,1.12),(.50,.29,.49),ink,.075),"spine")
+        for side in [-1,1]:
+            o=cube("Academic stole",(side*.10,-.19,1.20),(.075,.025,.35),peach,.014);o.rotation_euler.y=side*.17;attach(o,"spine")
     rig.scale=(scale,)*3;scene.frame_set(1);bpy.context.view_layer.update()
-    cube("Studio plinth",(0,0,-.10),(2.65,2.25,.20),cream,.08)
-    target=Vector((0,0,1.02));camera_pos=(2.3,-7,3.0)
+    cube("Studio plinth",(0,0,-.085),(1.35,1.10,.17),cream,.055)
+    target=Vector((0,0,1.02));camera_pos=(1.75,-7,2.30)
     # Rig stays editable and original action is tested on two poses.
     def pose(f):
         scene.frame_set(f);bpy.context.view_layer.update();return tuple(round(v,6) for v in rig.pose.bones["hand.R"].matrix.translation)
@@ -206,8 +232,9 @@ pts=[o.matrix_world@Vector(v) for o in scene.objects if o.type=="MESH" and not o
 rot=cam.rotation_euler.to_matrix();local=[rot.transposed()@(p-cam.location) for p in pts]
 minx,maxx=min(p.x for p in local),max(p.x for p in local);miny,maxy=min(p.y for p in local),max(p.y for p in local)
 cam.location+=rot@Vector(((minx+maxx)/2,(miny+maxy)/2,0))
-cam.data.ortho_scale=max((maxx-minx)/(540/960),maxy-miny)*1.12
-cube("Studio cyclorama",(0,0,-.26),(200,200,.07),cream,0)
+cam.data.ortho_scale=max((maxx-minx)/(540/960),maxy-miny)*(1.12 if rig else 1.12)
+cam.data.clip_end=500
+bpy.ops.mesh.primitive_plane_add(size=70,location=(0,0,-.265));mesh(bpy.context.object,"Studio cyclorama",cream)
 for name,offset,power,size,col in [("Key",(-3,-4,5),1100,4,(1,.90,.80)),("Fill",(4,-2,3),550,4,(.86,.95,1)),("Rim",(1,4,5),900,3,(1,.93,.82))]:
     bpy.ops.object.light_add(type="AREA",location=target+Vector(offset));o=bpy.context.object;o.name=name;o.data.energy=power;o.data.size=size;o.data.color=col;aim(o,target)
 scene.world=bpy.data.worlds.new("Studio atmosphere");scene.world.use_nodes=True;scene.world.node_tree.nodes["Background"].inputs[0].default_value=(.48,.50,.44,1);scene.world.node_tree.nodes["Background"].inputs[1].default_value=.6
