@@ -30,17 +30,19 @@ def records(folder):
 def model(id,level):
     data=js("https://api.polyhaven.com/files/"+id)
     # API returns gltf > resolution > gltf > file descriptor; included texture/mesh files are siblings under include.
-    resolutions=data["gltf"]
+    format="gltf" if "gltf" in data else "blend" if "blend" in data else None
+    if not format:raise ValueError("No glTF or Blender format: "+str(list(data)))
+    resolutions=data[format]
     key=next((k for k in ["2k","1k","4k"] if k in resolutions),None)
     if not key:raise ValueError("no supported glTF resolution")
     node=resolutions[key]
-    main=node.get("gltf") or next((v for v in node.values() if isinstance(v,dict) and v.get("url","").endswith(".gltf")),None)
+    main=node.get(format) or next((v for v in node.values() if isinstance(v,dict) and v.get("url","").endswith("."+format)),None)
     if not main:raise ValueError("missing glTF descriptor")
     folder=ROOT/"models"/level/id
     filename=pathlib.PurePosixPath(urllib.parse.urlparse(main["url"]).path).name
     p=folder/filename
     save(p,get(main["url"]),main.get("md5"))
-    gltf=json.loads(p.read_text())
+    gltf=json.loads(p.read_text()) if format=="gltf" else {}
     includes=main.get("include") or {}
     # Some API versions place include next to the file descriptor.
     if not includes:includes=node.get("include") or {}
@@ -56,7 +58,7 @@ def model(id,level):
                 raise ValueError("missing glTF dependency "+uri)
             if file.suffix.lower() in {".png",".jpg",".jpeg",".webp"}:
                 with Image.open(file) as im:im.verify()
-    return {"id":id,"kind":"3d-model","collection":level,"source":"https://polyhaven.com/a/"+id,"license":"CC0-1.0","resolution":key,"entrypoint":p.relative_to(ROOT).as_posix(),"files":records(folder)}
+    return {"id":id,"kind":"3d-model","collection":level,"source":"https://polyhaven.com/a/"+id,"license":"CC0-1.0","resolution":key,"format":format,"entrypoint":p.relative_to(ROOT).as_posix(),"files":records(folder)}
 def material(id,tag):
     folder=ROOT/"materials"/id
     raw=get("https://ambientcg.com/get?file="+id+"_1K-JPG.zip")
