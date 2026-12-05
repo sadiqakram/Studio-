@@ -134,6 +134,60 @@
       "license_url": "https://undraw.co/license",
       "policy": "project use; no competing asset service or packs",
       "mode": "manual"
+    },
+    {
+      "id": "phosphor",
+      "name": "Phosphor Icons",
+      "types": "vector",
+      "url": "https://phosphoricons.com/",
+      "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+      "policy": "MIT; light and duotone for elegant, regular for everyday",
+      "mode": "import"
+    },
+    {
+      "id": "tabler",
+      "name": "Tabler Icons",
+      "types": "vector",
+      "url": "https://tabler.io/icons",
+      "license_url": "https://github.com/tabler/tabler-icons/blob/main/LICENSE",
+      "policy": "MIT; everyday outline and filled",
+      "mode": "import"
+    },
+    {
+      "id": "kitbitz",
+      "name": "Kitbitz",
+      "types": "illustration",
+      "url": "https://kitbitz.art/",
+      "license_url": "https://github.com/CaptExcellent/kits-library-assets/blob/main/LICENSE.md",
+      "policy": "CC0; curated interior and city assets",
+      "mode": "import"
+    },
+    {
+      "id": "kenney-furniture",
+      "name": "Kenney Furniture Kit",
+      "types": "3d illustration",
+      "url": "https://opengameart.org/content/furniture-kit",
+      "license_url": "https://kenney.nl/assets/furniture-kit",
+      "policy": "CC0; original creator's published pack",
+      "mode": "import"
+    },
+    {
+      "id": "open-game-sfx",
+      "name": "Open Game SFX Index",
+      "types": "sfx voices jingles",
+      "url": "https://github.com/Mcamento8/open-game-sfx-index",
+      "license_url": "https://github.com/Mcamento8/open-game-sfx-index/blob/main/ATTRIBUTION.md",
+      "policy": "CC0 mirrors; original pack sources retained",
+      "mode": "import"
+    },
+    {
+      "id": "loc",
+      "name": "Library of Congress Citizen DJ",
+      "types": "music historical audio",
+      "url": "https://citizen-dj.labs.loc.gov/loc-jukebox-classical/use/",
+      "license_url": "https://citizen-dj.labs.loc.gov/loc-jukebox-classical/use/",
+      "policy": "verify specific recording and territorial public-domain status",
+      "mode": "manual"
     }
   ],
   "packs": [
@@ -143,7 +197,8 @@
       "url": "https://kenney.nl/media/pages/assets/interface-sounds/fa43c1dd4d-1677589452/kenney_interface-sounds.zip",
       "source": "https://kenney.nl/assets/interface-sounds",
       "license": "CC0-1.0",
-      "author": "Kenney"
+      "author": "Kenney",
+      "mirror": "https://github.com/Mcamento8/open-game-sfx-index/tree/main/audio/interface-sounds"
     },
     {
       "id": "ui-audio",
@@ -151,7 +206,8 @@
       "url": "https://kenney.nl/media/pages/assets/ui-audio/490d233f68-1677590494/kenney_ui-audio.zip",
       "source": "https://kenney.nl/assets/ui-audio",
       "license": "CC0-1.0",
-      "author": "Kenney"
+      "author": "Kenney",
+      "mirror": "https://github.com/Mcamento8/open-game-sfx-index/tree/main/audio/ui-audio"
     },
     {
       "id": "impact-sounds",
@@ -159,7 +215,8 @@
       "url": "https://kenney.nl/media/pages/assets/impact-sounds/87b4ddecda-1677589768/kenney_impact-sounds.zip",
       "source": "https://kenney.nl/assets/impact-sounds",
       "license": "CC0-1.0",
-      "author": "Kenney"
+      "author": "Kenney",
+      "mirror": "https://github.com/Mcamento8/open-game-sfx-index/tree/main/audio/impact-sounds"
     },
     {
       "id": "sci-fi-sounds",
@@ -167,7 +224,8 @@
       "url": "https://kenney.nl/media/pages/assets/sci-fi-sounds/6b296f9ecf-1677589334/kenney_sci-fi-sounds.zip",
       "source": "https://kenney.nl/assets/sci-fi-sounds",
       "license": "CC0-1.0",
-      "author": "Kenney"
+      "author": "Kenney",
+      "mirror": "https://github.com/Mcamento8/open-game-sfx-index/tree/main/audio/sci-fi-sounds"
     },
     {
       "id": "digital-audio",
@@ -175,7 +233,8 @@
       "url": "https://kenney.nl/media/pages/assets/digital-audio/216eac4753-1677590265/kenney_digital-audio.zip",
       "source": "https://kenney.nl/assets/digital-audio",
       "license": "CC0-1.0",
-      "author": "Kenney"
+      "author": "Kenney",
+      "mirror": "https://github.com/Mcamento8/open-game-sfx-index/tree/main/audio/digital-audio"
     },
     {
       "id": "music-jingles",
@@ -183,7 +242,8 @@
       "url": "https://kenney.nl/media/pages/assets/music-jingles/f37e530b9e-1677590399/kenney_music-jingles.zip",
       "source": "https://kenney.nl/assets/music-jingles",
       "license": "CC0-1.0",
-      "author": "Kenney"
+      "author": "Kenney",
+      "mirror": "https://github.com/Mcamento8/open-game-sfx-index/tree/main/audio/music-jingles"
     },
     {
       "id": "voiceover-pack",
@@ -191,7 +251,82 @@
       "url": "https://kenney.nl/media/pages/assets/voiceover-pack/3f7f168698-1677589897/kenney_voiceover-pack.zip",
       "source": "https://kenney.nl/assets/voiceover-pack",
       "license": "CC0-1.0",
-      "author": "Kenney"
+      "author": "Kenney",
+      "mirror": "https://github.com/Mcamento8/open-game-sfx-index/tree/main/audio/voiceover-pack"
+    }
+  ],
+  "curated_references": [
+    {
+      "title": "Book Encyclopedia Set 01",
+      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "level": "elegant-prestige",
+      "topic": "literature-reading",
+      "type": "3D models",
+      "mode": "manual project-specific download"
+    },
+    {
+      "title": "Decorative Book Set 01",
+      "url": "https://polyhaven.com/a/decorative_book_set_01",
+      "level": "elegant-prestige",
+      "topic": "literature-reading",
+      "type": "3D models",
+      "mode": "manual project-specific download"
+    },
+    {
+      "title": "Book Pattern (olive woven cotton)",
+      "url": "https://polyhaven.com/a/book_pattern",
+      "level": "elegant-prestige",
+      "topic": "literature-reading",
+      "type": "texture",
+      "mode": "manual project-specific download"
+    },
+    {
+      "title": "Brown Leather",
+      "url": "https://polyhaven.com/a/brown_leather",
+      "level": "elegant-prestige",
+      "topic": "literature-reading",
+      "type": "texture",
+      "mode": "manual project-specific download"
+    },
+    {
+      "title": "Research paper — Pana",
+      "url": "https://storyset.com/illustration/research-paper/pana",
+      "level": "elegant-prestige",
+      "topic": "research",
+      "type": "illustration reference",
+      "mode": "manual project-specific download"
+    },
+    {
+      "title": "Research paper — Bro",
+      "url": "https://storyset.com/illustration/research-paper/bro",
+      "level": "everyday",
+      "topic": "research",
+      "type": "illustration reference",
+      "mode": "manual project-specific download"
+    },
+    {
+      "title": "Library — Amico",
+      "url": "https://storyset.com/illustration/library/amico",
+      "level": "everyday",
+      "topic": "school-university",
+      "type": "illustration reference",
+      "mode": "manual project-specific download"
+    },
+    {
+      "title": "Studying — Pana",
+      "url": "https://storyset.com/illustration/studying/pana",
+      "level": "elegant-prestige",
+      "topic": "school-university",
+      "type": "illustration reference",
+      "mode": "manual project-specific download"
+    },
+    {
+      "title": "Studying — Bro",
+      "url": "https://storyset.com/illustration/studying/bro",
+      "level": "everyday",
+      "topic": "school-university",
+      "type": "illustration reference",
+      "mode": "manual project-specific download"
     }
   ]
 }
