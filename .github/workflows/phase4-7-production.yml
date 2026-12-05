@@ -50,9 +50,10 @@ jobs:
           cp inputs/audio/master.m4a selected/
           cp inputs/audio/CREDITS.md selected/AUDIO-CREDITS.md
           cp inputs/audio/cue-sheet.json selected/
-          for icon in book-open check-circle file-text graduation-cap message-circle; do
+          for icon in book-open circle-check file-text graduation-cap message-circle; do
             cp "inputs/library/visuals/lucide/$icon.svg" selected/icons/
           done
+          cp selected/icons/circle-check.svg selected/icons/check-circle.svg
           cp inputs/library/visuals/lucide/LICENSE selected/icons/
           printf '%s\n' 'Poly Haven, Book Encyclopedia Set 01, CC0: https://polyhaven.com/a/book_encyclopedia_set_01' 'The Met Open Access, see archive-metadata.json' > selected/VISUAL-CREDITS.md
           python3 - <<'PY'
