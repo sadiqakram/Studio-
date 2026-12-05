@@ -163,3 +163,8 @@
 - فحص الهاتف هنا تحريري، لا رندر للستين؛ يلزم فحص RTL والتباين عند إنتاج كل فيديو.
 - المراجعة السمعية البشرية لا تزال مفتوحة؛ القياسات لا تعوض الاستماع.
 - لا نشر أو شراء أو تعديل ملفات V2.
+
+## Follow-up independent review: 19
+Direct quotation appears first, with page example and a paragraph locator alternative. The quoted words and author/year are explicitly illustrative placeholders, not a sourced quotation. Short quotation format only; 40+ word block quotes are a separate topic. Reference verified: https://apastyle.apa.org/style-grammar-guidelines/citations/quotations/index . Paraphrase comparison belongs in 24. Other 59 records unchanged; 11/18 V2 untouched.
+Before: {"id":19,"series":"Research","style":"Everyday","hook":"شلون توثّق اقتباسك بـ APA 7؟","title":"APA 7","beats":["(Author, Year)","مثال للتوثيق عند إعادة الصياغة","للاقتباس المباشر: أضف الصفحة أو محدد الموضع."],"cta":"راجع دليل APA","template":"document","duration_seconds":20,"ending":"أفكارك ويا ورقة تتحول حقيقة"}
+After: {"id":19,"series":"Research","style":"Everyday","hook":"شلون توثّق اقتباس مباشر بـ APA 7؟","title":"APA 7","beats":["\"Quoted words\" (Author, Year, p. 12).","المؤلف، السنة، ورقم الصفحة","ماكو صفحات؟ استخدم محدّد موضع مناسب: (Author, Year, para. 3)."],"cta":"مثال تدريبي؛ راجع دليل APA","template":"document","duration_seconds":20,"ending":"أفكارك ويا ورقة تتحول حقيقة"}
