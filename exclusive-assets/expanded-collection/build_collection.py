@@ -74,7 +74,7 @@ if kind=="environment":
         # Tiered auditorium with rows of seats and a front lectern.
         for row in range(3):
             y=-1.42+row*.84;z=row*.14
-            cube("Auditorium riser",(0,y,z-.05),(4.35,.78,.10+z*2),wood,.015)
+            cube("Auditorium riser",(0,y,z/2+.022),(4.35,.78,z+.044),wood,.015)
             for x in [-1.42,-.47,.47,1.42]:
                 cube("Lecture seat",(x,y,z+.37),(.62,.45,.10),sage,.025)
                 cube("Lecture back",(x,y-.21,z+.63),(.62,.09,.45),olive,.025)
