@@ -155,7 +155,7 @@ def character(origin):
     rig.show_in_front=True;arm.display_type="STICK"
     bpy.context.view_layer.update()
     def attach(o,b):
-        mw=o.matrix_world.copy();o.parent=rig;o.parent_type="BONE";o.parent_bone=b;o.matrix_world=mw;return o
+        bpy.context.view_layer.update();mw=o.matrix_world.copy();o.parent=rig;o.parent_type="BONE";o.parent_bone=b;bpy.context.view_layer.update();o.matrix_world=mw;bpy.context.view_layer.update();return o
     top=olive if preset=="prestige" else peach;sk=skin if preset=="prestige" else skin2
     attach(ball("Torso jacket",(0,0,1.15),(.30,.17,.34),top),"spine")
     attach(ball("Pelvis trousers",(0,0,.85),(.24,.15,.17),ink),"pelvis")
@@ -201,15 +201,28 @@ def character(origin):
     assert rig.animation_data and rig.animation_data.action
     return rig
 rig=character((-1.04,-.63,0))
+scene.frame_set(1);bpy.context.view_layer.update()
+char_meshes=[o for o in scene.objects if o.type=="MESH" and o.parent==rig]
+char_pts=[o.matrix_world@Vector(v) for o in char_meshes for v in o.bound_box]
+char_height=max(p.z for p in char_pts)-min(p.z for p in char_pts)
+assert 1.7<char_height<2.25,("character dimensions",char_height)
+assert max(max(p[i] for p in char_pts)-min(p[i] for p in char_pts) for i in (0,1))<1.3
 def aim(o,p):o.rotation_euler=(Vector(p)-o.location).to_track_quat("-Z","Y").to_euler()
-bpy.ops.object.camera_add(location=(5.4,-9.2,5.0));cam=bpy.context.object;cam.name="Portrait camera";cam.data.type="ORTHO";cam.data.ortho_scale=7.1;aim(cam,(0,.10,1.30));scene.camera=cam
+bpy.ops.object.camera_add(location=(5.4,-9.2,5.0));cam=bpy.context.object;cam.name="Portrait camera";cam.data.type="ORTHO";cam.data.ortho_scale=10.8;aim(cam,(0,.10,1.30));scene.camera=cam
 # Camera glides gently during the gesture.
 for f,loc in [(1,(5.4,-9.2,5.0)),(36,(4.8,-9.5,4.8)),(72,(4.5,-9.7,4.7))]:
-    scene.frame_set(f);cam.location=loc;aim(cam,(0,.10,1.30));cam.keyframe_insert("location",frame=f);cam.keyframe_insert("rotation_euler",frame=f)
+    scene.frame_set(f);cam.location=loc;aim(cam,(0,.10,1.30));bpy.context.view_layer.update()
+    pts=[o.matrix_world@Vector(v) for o in scene.objects if o.type=="MESH" for v in o.bound_box]
+    rot=cam.rotation_euler.to_matrix(); local=[rot.transposed()@(p-cam.location) for p in pts]
+    minx,maxx=min(p.x for p in local),max(p.x for p in local);miny,maxy=min(p.y for p in local),max(p.y for p in local)
+    cam.location+=rot@Vector(((minx+maxx)/2,(miny+maxy)/2,0))
+    cam.data.ortho_scale=max((maxx-minx)/(540/960),maxy-miny)*1.12
+    cam.keyframe_insert("location",frame=f);cam.keyframe_insert("rotation_euler",frame=f);cam.data.keyframe_insert("ortho_scale",frame=f)
 for name,loc,power,size,color in [("Key",(0,-4,6),1200,5,(1,.87,.73)),("Fill",(5,-1,4),850,4,(.85,.95,1)),("Rim",(0,4,5),1100,3,(1,.91,.75))]:
     bpy.ops.object.light_add(type="AREA",location=loc);o=bpy.context.object;o.name=name;o.data.energy=power;o.data.shape="DISK";o.data.size=size;o.data.color=color;aim(o,(0,0,1.5))
+cube("Seamless cream studio backdrop",(0,0,-.26),(200,200,.07),cream,0)
 scene.world=bpy.data.worlds.new("Soft studio atmosphere");scene.world.use_nodes=True;scene.world.node_tree.nodes.get("Background").inputs[0].default_value=(.44,.46,.41,1);scene.world.node_tree.nodes.get("Background").inputs[1].default_value=.5
-scene.render.engine="CYCLES";scene.cycles.samples=20;scene.cycles.use_denoising=False
+scene.render.engine="CYCLES";scene.cycles.samples=48;scene.cycles.use_denoising=False
 scene.render.resolution_x=540;scene.render.resolution_y=960;scene.render.resolution_percentage=100;scene.render.fps=30;scene.frame_start=1;scene.frame_end=72
 scene.render.image_settings.file_format="PNG";scene.view_settings.exposure=-.25
 # Pose validation and pack imported images into native editable file.
@@ -228,8 +241,8 @@ bpy.ops.wm.save_as_mainfile(filepath=str(out/(preset+".blend")))
 for f in [1,24,45,72]:
     scene.frame_set(f);scene.render.filepath=str(out/("frame-%03d.png"%f));bpy.ops.render.render(write_still=True)
 # Actual time-sampled motion proof (mobile proxy; deliberately lower resolution for CPU CI).
-scene.cycles.samples=6;scene.render.resolution_x=270;scene.render.resolution_y=480
+scene.cycles.samples=10;scene.render.resolution_x=270;scene.render.resolution_y=480
 scene.render.filepath=str(out/"motion"/"frame-");bpy.ops.render.render(animation=True)
-report={"preset":preset,"original_rigs":1,"bones":len(rig.data.bones),"rig_type":"rigid segmented bone parenting (not skin-weighted)","pose_samples":poses,"mesh_objects":sum(o.type=="MESH" for o in scene.objects),"packed_images":sum(bool(i.packed_file) for i in bpy.data.images),"missing_textures":missing,"reused_models":assets,"frames":72,"fps":30,"motion_proxy":[270,480],"still_preview":[540,960]}
+report={"preset":preset,"original_rigs":1,"bones":len(rig.data.bones),"character_height":char_height,"rig_type":"rigid segmented bone parenting (not skin-weighted)","pose_samples":poses,"mesh_objects":sum(o.type=="MESH" for o in scene.objects),"packed_images":sum(bool(i.packed_file) for i in bpy.data.images),"missing_textures":missing,"reused_models":assets,"frames":72,"fps":30,"motion_proxy":[270,480],"still_preview":[540,960]}
 (out/"report.json").write_text(json.dumps(report,indent=2))
 print("PASS",json.dumps(report),flush=True)
