@@ -10,6 +10,7 @@ export function gsapTrack(build) {
   return {
     seek(seconds) {
       if (!Number.isFinite(seconds)) throw new Error("Invalid time");
+      timeline.totalTime(0,true);
       timeline.totalTime(Math.max(0,Math.min(timeline.totalDuration(),seconds)),true);
     },
     duration:timeline.totalDuration(),
@@ -34,6 +35,7 @@ export async function lottieTrack(container,data) {
     seek(seconds) {
       if (!Number.isFinite(seconds)) throw new Error("Invalid time");
       const frame=Math.max(0,Math.min(data.op-data.ip-1,Math.floor(seconds*data.fr+1e-7)));
+      animation.goToAndStop(0,true);
       animation.goToAndStop(frame,true);
     },
     duration:(data.op-data.ip)/data.fr,
