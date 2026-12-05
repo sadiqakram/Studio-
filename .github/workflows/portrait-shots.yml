@@ -1,0 +1,81 @@
+name: Waraqa Portrait Shot Library
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'exclusive-assets/academic-sets/portrait_shots.py'
+      - '.github/workflows/portrait-shots.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shot: teacher-close
+            input: academic-action-everyday
+            run: 47508379603
+            file: everyday-actions.blend
+          - shot: teacher-cutout
+            input: academic-action-everyday
+            run: 47508379603
+            file: everyday-actions.blend
+          - shot: research-desk
+            input: academic-set-prestige
+            run: 47507470785
+            file: prestige.blend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.input }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: prior
+      - run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy python3-pil ffmpeg
+      - name: Render cinematic portrait asset
+        run: |
+          mkdir -p shot-out/motion
+          blender -b -t 4 --python-exit-code 1 --python exclusive-assets/academic-sets/portrait_shots.py -- prior/${{ matrix.file }} shot-out ${{ matrix.shot }}
+          if [ "${{ matrix.shot }}" = teacher-cutout ]; then
+            ffmpeg -v error -y -framerate 30 -i shot-out/motion/frame-%04d.png -c:v libvpx-vp9 -pix_fmt yuva420p -crf 20 -b:v 0 -auto-alt-ref 0 shot-out/transparent.webm
+            ffmpeg -v error -c:v libvpx-vp9 -i shot-out/transparent.webm -f null -
+          else
+            ffmpeg -v error -y -framerate 30 -i shot-out/motion/frame-%04d.png -vf hqdn3d=1.4:1.2:2.2:1.8 -c:v libx264 -crf 18 -pix_fmt yuv420p shot-out/preview.mp4
+            ffmpeg -v error -i shot-out/preview.mp4 -f null -
+          fi
+          /usr/bin/python3 - <<'PY'
+          import json,pathlib,subprocess
+          from PIL import Image
+          root=pathlib.Path("shot-out");r=json.loads((root/"shot.json").read_text())
+          frames=sorted((root/"motion").glob("*.png"));assert len(frames)==45
+          with Image.open(root/"hero.png") as im:assert im.size==(1080,1920)
+          contact=Image.new("RGB",(1080,640),(246,239,227))
+          for k,i in enumerate([0,22,44]):
+              im=Image.open(frames[i]).convert("RGBA");assert im.size==(540,960)
+              if r["alpha"]:
+                  a=im.getchannel("A");assert a.getextrema()==(0,255)
+              im=im.resize((360,640),Image.Resampling.LANCZOS)
+              contact.paste(im,(k*360,0),im)
+          contact.save(root/"mobile-contact.jpg",quality=95)
+          if r["alpha"]:
+              # Explicitly use VP9 decoder with alpha support; validate encoded alpha is nonconstant.
+              raw=subprocess.check_output(["ffmpeg","-v","error","-c:v","libvpx-vp9","-i",str(root/"transparent.webm"),"-vf","alphaextract","-frames:v","1","-f","rawvideo","-"])
+              assert len(raw)==540*960 and min(raw)==0 and max(raw)>240
+              r["encoded_alpha_verified"]=True
+          r["frame_count_verified"]=45;r["decoded"]=True
+          (root/"shot.json").write_text(json.dumps(r,indent=2))
+          PY
+          if [ "${{ matrix.shot }}" != teacher-cutout ]; then rm -rf shot-out/motion; fi
+          cp exclusive-assets/academic-sets/portrait_shots.py shot-out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shot-${{ matrix.shot }}
+          path: shot-out/
+          if-no-files-found: error
