@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'exclusive-assets/academic-sets/**'
+      - 'exclusive-assets/academic-sets/build_sets.py'
       - '.github/workflows/academic-sets.yml'
   workflow_dispatch:
 permissions:
