@@ -1,0 +1,67 @@
+name: WaraqaOffice ShotCraft Film
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'promo/**'
+      - '.github/workflows/waraqa-film.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - comp: WaraqaYouTube
+            width: 1920
+            height: 1080
+          - comp: WaraqaReel
+            width: 1080
+            height: 1920
+    defaults:
+      run:
+        working-directory: promo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-core libnss3 libgbm1 libasound2t64
+          npm install
+          npx remotion browser ensure
+          python3 score.py
+          mkdir -p out/qa
+      - name: Render complete video
+        run: |
+          npx remotion render src/index.tsx ${{ matrix.comp }} out/${{ matrix.comp }}.mp4 --concurrency=2 --codec=h264 --crf=18
+      - name: Verify and extract keyframes
+        run: |
+          v=out/${{ matrix.comp }}.mp4
+          test -s "$v"
+          ffmpeg -v error -i "$v" -f null -
+          ffprobe -v error -show_streams -show_format -of json "$v" > out/metadata.json
+          python3 -c 'import json; x=json.load(open("out/metadata.json")); v=next(s for s in x["streams"] if s["codec_type"]=="video"); assert (v["width"],v["height"])==(${{ matrix.width }},${{ matrix.height }}); assert abs(float(x["format"]["duration"])-18)<.2; assert any(s["codec_type"]=="audio" for s in x["streams"])'
+          for sec in 2 5 7 9 12 15 17; do
+            ffmpeg -v error -ss "$sec" -i "$v" -frames:v 1 -vf scale=480:-1 "out/qa/frame-$sec.jpg"
+          done
+          ffmpeg -hide_banner -i "$v" -vn -af volumedetect -f null - 2>out/audio-levels.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.comp }}
+          path: |
+            promo/out/
+            promo/src/
+            promo/vendor/
+            promo/package*.json
+            promo/score.py
+            promo/README.md
+            promo/public/waraqa-score.wav
+          if-no-files-found: error

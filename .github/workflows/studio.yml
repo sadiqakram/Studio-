@@ -2,6 +2,9 @@ name: WaraqaOffice Studio
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'promo/**'
+      - '.github/workflows/waraqa-film.yml'
   workflow_dispatch:
 permissions:
   contents: read
