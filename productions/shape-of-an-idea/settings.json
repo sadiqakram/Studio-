@@ -1,0 +1,11 @@
+{
+  "phase": "film",
+  "revision": 4,
+  "duration": 23,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "skipFontComparison": true,
+  "analyzeAudio": true,
+  "reuseVisualRun": 47551866682
+}

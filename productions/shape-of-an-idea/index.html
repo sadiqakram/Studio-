@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>للفكرة شكل — WaraqaOffice</title>
+<style>
+@font-face{font-family:Amiri;src:url('./assets/Amiri.ttf')}@font-face{font-family:Noto;src:url('./assets/Noto.ttf')}@font-face{font-family:Inter;src:url('./assets/Inter.otf')}
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#304D40}
+#stage{position:relative;width:1080px;height:1920px;background:radial-gradient(ellipse at 30% 40%,#48634f 0,#304D40 55%,#243d33 100%);color:#F6EFE3}
+#grain{position:absolute;inset:0;background:url('./assets/paper.jpg');background-size:800px;mix-blend-mode:soft-light;opacity:.13}
+canvas#scene{position:absolute;inset:0}
+#masthead{position:absolute;top:115px;left:94px;right:94px;display:flex;justify-content:space-between;align-items:center;font-family:Inter;font-size:32px;letter-spacing:3px;direction:ltr}
+#arabic-brand{font:43px Amiri;letter-spacing:0;direction:rtl}
+#headline{position:absolute;left:84px;right:84px;top:265px;text-align:center;font:150px/1.28 Amiri}
+#kicker{position:absolute;top:458px;left:90px;right:90px;font:38px Inter;text-align:center;letter-spacing:2px;direction:ltr}
+#service{position:absolute;bottom:145px;left:90px;right:90px;font:52px/1.6 Amiri;text-align:center}
+#ending{position:absolute;inset:0;background:#F6EFE3;color:#304D40;opacity:0}
+#ending:before{content:"";position:absolute;inset:0;background:url('./assets/paper.jpg');background-size:800px;mix-blend-mode:multiply;opacity:.11}
+#end-brand{position:absolute;top:420px;left:90px;right:90px;text-align:center;font:116px Amiri}
+#end-en{position:absolute;top:610px;left:90px;right:90px;text-align:center;font:36px Inter;letter-spacing:7px;direction:ltr}
+#slogan{position:absolute;top:866px;left:90px;right:90px;text-align:center;font:142px/1.4 Amiri}
+#rule{position:absolute;top:1358px;left:390px;width:300px;height:3px;background:#657D63;transform-origin:center}
+#handle{position:absolute;top:1430px;width:100%;text-align:center;font:48px Inter;direction:ltr}
+</style><div id="stage"><div id="grain"></div><canvas id="scene"></canvas><div id="masthead"><span>WARAQA OFFICE</span><span id="arabic-brand">مكتب ورقة</span></div><div id="headline">تبدأ بفكرة.</div><div id="kicker">THE SHAPE OF AN IDEA</div><div id="service">تنسيق البحوث · تحرير النصوص</div><div id="ending"><div id="end-brand">مكتب ورقة</div><div id="end-en">WARAQA OFFICE</div><div id="slogan">أفكارك ويا ورقة<br>تتحول حقيقة</div><div id="rule"></div><div id="handle">@WaraqaOffice</div></div></div><script type="module" src="./scene.mjs"></script></html>

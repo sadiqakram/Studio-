@@ -1,0 +1,94 @@
+name: Waraqa One Artistic Benchmark
+on:
+  push:
+    branches: [codex/artistic-benchmark]
+    paths:
+      - 'productions/shape-of-an-idea/**'
+      - '.github/workflows/shape-of-an-idea.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: waraqa-visual-expansion
+          run-id: 47500207239
+          github-token: ${{ github.token }}
+          path: inputs/visual
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase2-recorded-audio
+          run-id: 47501264952
+          github-token: ${{ github.token }}
+          path: inputs/audio
+      - name: Prepare recovered sources and licensed typography
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-hosny-amiri fonts-noto-core fonts-inter python3-pil
+          python3 productions/shape-of-an-idea/prepare.py
+          cd productions/shape-of-an-idea
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Select preserved visual render
+        id: visual
+        run: echo "run_id=$(node -p "JSON.parse(require('fs').readFileSync('productions/shape-of-an-idea/settings.json')).reuseVisualRun||''")" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.visual.outputs.run_id != ''
+        with:
+          name: shape-of-an-idea
+          run-id: ${{ steps.visual.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: productions/shape-of-an-idea/out
+      - name: Compose and render the benchmark
+        run: |
+          cd productions/shape-of-an-idea
+          if [ "$(node -p "JSON.parse(require('fs').readFileSync('settings.json')).analyzeAudio||false")" = true ]; then
+            sudo apt-get install -y python3-venv
+            python3 -m venv .venv
+            .venv/bin/pip install -q librosa==0.10.2.post1 numpy==1.26.4 soundfile==0.12.1
+            .venv/bin/python analyze_audio.py
+          fi
+          if [ -z "${{ steps.visual.outputs.run_id }}" ]; then
+            npm run render
+          else
+            python3 -c "from pathlib import Path; assert all(Path(n).read_bytes()==(Path('out')/n).read_bytes() for n in ['scene.mjs','index.html']), 'Visual sources changed; remove reuseVisualRun to render again'"
+            test -s out/silent.mp4
+            ffmpeg -v error -i out/silent.mp4 -f null -
+            cp *.mjs *.py *.html *.md package*.json settings.json out/
+          fi
+          if [ "$(node -p "JSON.parse(require('fs').readFileSync('settings.json')).phase")" = film ]; then
+            python3 mix.py
+            python3 qa.py
+            ffmpeg -v error -i out/Waraqa-The-Shape-of-an-Idea.mp4 -f null -
+            ffprobe -v error -show_streams -show_format -of json out/Waraqa-The-Shape-of-an-Idea.mp4 > out/video-metadata.json
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          p=Path('out');q=p/'phone';q.mkdir(exist_ok=True)
+          for f in list(p.glob('frame-*.png'))+list(p.glob('font-*.png')):
+              im=Image.open(f);assert im.size==(1080,1920)
+              im.resize((360,640),Image.Resampling.LANCZOS).save(q/f.name)
+          PY
+          cp assets/provenance.json out/
+          if [ "$(node -p "JSON.parse(require('fs').readFileSync('settings.json')).phase")" = film ]; then
+            mkdir -p out/editable/productions/shape-of-an-idea out/editable/studio-runtime
+            cp *.mjs *.py *.html *.md package*.json settings.json out/editable/productions/shape-of-an-idea/
+            cp -r assets out/editable/productions/shape-of-an-idea/
+            cp ../../studio-runtime/runtime.mjs out/editable/studio-runtime/
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shape-of-an-idea
+          path: productions/shape-of-an-idea/out/
+          if-no-files-found: error
