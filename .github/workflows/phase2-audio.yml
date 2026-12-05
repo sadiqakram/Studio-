@@ -1,0 +1,23 @@
+name: Waraqa Phase 2 Recorded Audio
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sound-library/recorded_audio.py'
+      - '.github/workflows/phase2-audio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - run: python3 sound-library/recorded_audio.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase2-recorded-audio
+          path: sound-out/
