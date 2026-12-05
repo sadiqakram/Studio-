@@ -1,0 +1,962 @@
+[
+  {
+    "id": 1,
+    "series": "English",
+    "style": "Everyday",
+    "hook": "كلمتان يشبه بعضهن بس مو نفس المعنى",
+    "title": "borrow vs lend",
+    "beats": [
+      "Borrow = أستعير",
+      "Lend = أُعير",
+      "I borrow a book. She lends me a book."
+    ],
+    "cta": "احفظ الفرق للمرة الجاية",
+    "template": "split",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 2,
+    "series": "English",
+    "style": "Everyday",
+    "hook": "ليش نقول take a break؟",
+    "title": "TAKE A BREAK",
+    "beats": [
+      "مو كل كلمة تترجم حرفياً",
+      "Take a break = خذ استراحة",
+      "I need to take a break."
+    ],
+    "cta": "جرّبها بجملة",
+    "template": "kinetic",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 3,
+    "series": "English",
+    "style": "Everyday",
+    "hook": "Present perfect مو نفس الماضي البسيط",
+    "title": "PAST / NOW",
+    "beats": [
+      "I finished yesterday.",
+      "I have finished my work.",
+      "الأول يذكر وقتاً ماضياً؛ الثاني يربط النتيجة بالحاضر."
+    ],
+    "cta": "احفظ المثال",
+    "template": "split",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 4,
+    "series": "English",
+    "style": "Everyday",
+    "hook": "ثلاث كلمات للكتابة الأكاديمية",
+    "title": "ACADEMIC ENGLISH",
+    "beats": [
+      "However: مع ذلك",
+      "Therefore: لذلك",
+      "For example: على سبيل المثال"
+    ],
+    "cta": "استخدمها حسب علاقة الأفكار",
+    "template": "bento",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 5,
+    "series": "English",
+    "style": "Everyday",
+    "hook": "مو كل very تحتاجها",
+    "title": "STRONGER WORDS",
+    "beats": [
+      "very tired → exhausted",
+      "very big → huge",
+      "very happy → delighted"
+    ],
+    "cta": "اختَر المعنى المناسب للسياق",
+    "template": "kinetic",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 6,
+    "series": "English",
+    "style": "Everyday",
+    "hook": "شلون تطلب مساعدة بالإنجليزي؟",
+    "title": "POLITE ENGLISH",
+    "beats": [
+      "Could you help me, please?",
+      "Would you mind explaining this?",
+      "الصياغتان مهذبتان حسب السياق"
+    ],
+    "cta": "جرّبها اليوم",
+    "template": "speech",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 7,
+    "series": "English",
+    "style": "Everyday",
+    "hook": "فرق بين since وfor",
+    "title": "TIME MARKERS",
+    "beats": [
+      "since Monday = منذ الاثنين",
+      "for three days = لمدة ثلاثة أيام",
+      "since نقطة بداية؛ for مدة"
+    ],
+    "cta": "احفظها",
+    "template": "timeline",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 8,
+    "series": "English",
+    "style": "Everyday",
+    "hook": "شنو معنى look up؟",
+    "title": "PHRASAL VERBS",
+    "beats": [
+      "Look up a word.",
+      "ابحث عن كلمة في قاموس.",
+      "السياق يحدد المعنى."
+    ],
+    "cta": "اكتب مثالاً",
+    "template": "document",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 9,
+    "series": "English",
+    "style": "Everyday",
+    "hook": "جملة قصيرة بدل ترجمة طويلة",
+    "title": "CLEAR ENGLISH",
+    "beats": [
+      "At this point in time",
+      "Now",
+      "اختصار من دون تغيير المعنى"
+    ],
+    "cta": "بسّط كتابتك",
+    "template": "beforeafter",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 10,
+    "series": "Literature",
+    "style": "Elegant",
+    "hook": "شنو الفرق بين الراوي والكاتب؟",
+    "title": "NARRATOR / AUTHOR",
+    "beats": [
+      "الكاتب يؤلف العمل",
+      "الراوي ينقل الحكاية",
+      "قد يختلف صوت الراوي عن رأي الكاتب"
+    ],
+    "cta": "اقرأ بعيون ناقدة",
+    "template": "split",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 11,
+    "series": "Literature",
+    "style": "Elegant",
+    "hook": "كيف تبدأ قراءة رواية؟",
+    "title": "READING A NOVEL",
+    "beats": [
+      "لاحظ الراوي",
+      "حدد الزمان والمكان",
+      "اسأل ما الصراع الذي يحرك القصة؟"
+    ],
+    "cta": "دوّن ملاحظاتك",
+    "template": "book",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 12,
+    "series": "Literature",
+    "style": "Elegant",
+    "hook": "الرمز مو مجرد شيء داخل النص",
+    "title": "SYMBOLISM",
+    "beats": [
+      "وردة قد تكون زهرة فقط",
+      "وقد تحمل معنى إضافياً",
+      "استدل من السياق وتكرار الرمز"
+    ],
+    "cta": "لا تفرض معنى واحداً",
+    "template": "kinetic",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 13,
+    "series": "Literature",
+    "style": "Elegant",
+    "hook": "شنو الاستعارة؟",
+    "title": "METAPHOR",
+    "beats": [
+      "Time is a thief.",
+      "ليس الوقت سارقاً حرفياً",
+      "الصورة تنقل إحساس الفقد"
+    ],
+    "cta": "فكّر بصورة مشابهة",
+    "template": "collage",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 14,
+    "series": "Literature",
+    "style": "Elegant",
+    "hook": "قصيدة قصيرة: كيف تقرأها؟",
+    "title": "POETRY",
+    "beats": [
+      "اقرأ بصوت هادئ",
+      "لاحظ الصور والإيقاع",
+      "اربط الشكل بالمعنى"
+    ],
+    "cta": "احتفظ بهذه الخطوات",
+    "template": "timeline",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 15,
+    "series": "Literature",
+    "style": "Elegant",
+    "hook": "الفرق بين الحبكة والموضوع",
+    "title": "PLOT / THEME",
+    "beats": [
+      "الحبكة: ماذا يحدث؟",
+      "الموضوع: ماذا يناقش النص؟",
+      "لا تختزل الموضوع في كلمة إن أمكن"
+    ],
+    "cta": "جرّب مع روايتك",
+    "template": "split",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 16,
+    "series": "Literature",
+    "style": "Elegant",
+    "hook": "المفارقة الدرامية في مثال",
+    "title": "DRAMATIC IRONY",
+    "beats": [
+      "الجمهور يعرف السر",
+      "الشخصية لا تعرفه",
+      "فرق المعرفة يخلق التوتر"
+    ],
+    "cta": "لاحظها في المسرح",
+    "template": "speech",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 17,
+    "series": "Literature",
+    "style": "Elegant",
+    "hook": "لماذا نعيد قراءة الأدب؟",
+    "title": "READ AGAIN",
+    "beats": [
+      "المرة الأولى للأحداث",
+      "الثانية للتفاصيل",
+      "قد تكشف القراءة الجديدة علاقات جديدة"
+    ],
+    "cta": "شارك فكرتك",
+    "template": "book",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 18,
+    "series": "Research",
+    "style": "Everyday",
+    "hook": "بحثك قوي بس شكله مو مرتب؟",
+    "title": "RESEARCH FORMAT",
+    "beats": [
+      "وحّد مستويات العناوين",
+      "اضبط الهوامش والتباعد",
+      "افحص الفهرس والمراجع"
+    ],
+    "cta": "راسلنا للتنسيق",
+    "template": "beforeafter",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 19,
+    "series": "Research",
+    "style": "Everyday",
+    "hook": "APA: الاقتباس داخل النص",
+    "title": "APA 7",
+    "beats": [
+      "(Author, Year)",
+      "للإشارة إلى مصدر الفكرة",
+      "أضف رقم الصفحة للاقتباس المباشر من مصدر مرقم"
+    ],
+    "cta": "راجع دليل APA",
+    "template": "document",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 20,
+    "series": "Research",
+    "style": "Everyday",
+    "hook": "الفرق بين السؤال والهدف",
+    "title": "RESEARCH QUESTION",
+    "beats": [
+      "Question: What…?",
+      "Objective: To examine…",
+      "خلِّ الهدف يجيب على السؤال"
+    ],
+    "cta": "راجع مشروعك",
+    "template": "split",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 21,
+    "series": "Research",
+    "style": "Everyday",
+    "hook": "شلون تبحث عن مصدر؟",
+    "title": "FIND SOURCES",
+    "beats": [
+      "ابدأ بكلمات مفتاحية",
+      "جرّب مرادفات دقيقة",
+      "تحقق من المؤلف والمنهج والسنة"
+    ],
+    "cta": "احفظ خطوات البحث",
+    "template": "timeline",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 22,
+    "series": "Research",
+    "style": "Everyday",
+    "hook": "لا تخلط المراجعة الأدبية مع الملخص",
+    "title": "LITERATURE REVIEW",
+    "beats": [
+      "الملخص يعرض دراسة واحدة",
+      "المراجعة تربط الدراسات",
+      "قارن الاتجاهات والفجوات"
+    ],
+    "cta": "رتّب مصادرَك",
+    "template": "bento",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 23,
+    "series": "Research",
+    "style": "Everyday",
+    "hook": "شلون تعرف المرجع ناقص؟",
+    "title": "REFERENCE CHECK",
+    "beats": [
+      "المؤلف والسنة",
+      "عنوان العمل",
+      "بيانات النشر أو DOI حسب النوع"
+    ],
+    "cta": "راجع تنسيق كل مصدر",
+    "template": "document",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 24,
+    "series": "Research",
+    "style": "Everyday",
+    "hook": "اقتباس مباشر أم إعادة صياغة؟",
+    "title": "QUOTE / PARAPHRASE",
+    "beats": [
+      "الأول يحافظ على الكلمات",
+      "الثاني يعيد الفكرة بأسلوبك",
+      "كلاهما يحتاج توثيقاً"
+    ],
+    "cta": "لا تنس المصدر",
+    "template": "split",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 25,
+    "series": "Research",
+    "style": "Everyday",
+    "hook": "قبل ما تسلم التقرير",
+    "title": "FINAL CHECK",
+    "beats": [
+      "العناوين والترقيم",
+      "المراجع والإحالات",
+      "افتح PDF وافحص كل صفحة"
+    ],
+    "cta": "احفظ قائمة الفحص",
+    "template": "bento",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 26,
+    "series": "Research",
+    "style": "Elegant",
+    "hook": "العنوان الصحفي والزمن",
+    "title": "HEADLINE TENSE",
+    "beats": [
+      "Minister opens new library.",
+      "صيغة الحاضر قد تصف حدثاً حديثاً",
+      "سياق الخبر يحدد الزمن المقصود"
+    ],
+    "cta": "لاحظ عناوين اليوم",
+    "template": "document",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 27,
+    "series": "Translation",
+    "style": "Everyday",
+    "hook": "مو كل ترجمة حرفية صحيحة",
+    "title": "IDIOM",
+    "beats": [
+      "It's raining cats and dogs.",
+      "المقصود: تمطر بغزارة",
+      "السياق أهم من نقل الكلمات حرفياً"
+    ],
+    "cta": "شارك مثالاً",
+    "template": "split",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 28,
+    "series": "Translation",
+    "style": "Everyday",
+    "hook": "شنو معنى actually؟",
+    "title": "FALSE FRIEND",
+    "beats": [
+      "Actually = في الواقع",
+      "Currently = حالياً",
+      "لا تخلط بينهما"
+    ],
+    "cta": "احفظ الفرق",
+    "template": "kinetic",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 29,
+    "series": "Translation",
+    "style": "Everyday",
+    "hook": "كلمة واحدة إلها عدة معاني",
+    "title": "CONTEXT",
+    "beats": [
+      "Light: ضوء",
+      "Light: خفيف",
+      "Light: فاتح اللون"
+    ],
+    "cta": "اقرأ الجملة كاملة",
+    "template": "bento",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 30,
+    "series": "Translation",
+    "style": "Elegant",
+    "hook": "ترجمة الأدب مو نقل كلمات فقط",
+    "title": "LITERARY TRANSLATION",
+    "beats": [
+      "الصورة والمعنى",
+      "الإيقاع والصوت",
+      "وازن بين الأثر والدقة"
+    ],
+    "cta": "اقرأ النص قبل الترجمة",
+    "template": "book",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 31,
+    "series": "Translation",
+    "style": "Everyday",
+    "hook": "الجملة العربية تحتاج ترتيباً طبيعياً",
+    "title": "WORD ORDER",
+    "beats": [
+      "The report was completed.",
+      "اكتمل التقرير.",
+      "اختيار المبني للمجهول أو الفعل حسب السياق"
+    ],
+    "cta": "لا تتبع ترتيب الأصل آلياً",
+    "template": "beforeafter",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 32,
+    "series": "Translation",
+    "style": "Everyday",
+    "hook": "شلون تترجم المصطلح العلمي؟",
+    "title": "TERMINOLOGY",
+    "beats": [
+      "حدد المجال",
+      "راجع مرجعاً متخصصاً",
+      "وحّد المصطلح خلال النص"
+    ],
+    "cta": "احتفظ بقائمة مصطلحات",
+    "template": "timeline",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 33,
+    "series": "Translation",
+    "style": "Everyday",
+    "hook": "ترجمة polite request",
+    "title": "REGISTER",
+    "beats": [
+      "Could you send the file?",
+      "هل يمكنك إرسال الملف؟",
+      "حافظ على درجة التهذيب"
+    ],
+    "cta": "جرّب الصياغة",
+    "template": "speech",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 34,
+    "series": "Translation",
+    "style": "Everyday",
+    "hook": "راجع ترجمتك مرتين",
+    "title": "QUALITY CHECK",
+    "beats": [
+      "أولاً: المعنى والأرقام",
+      "ثانياً: اللغة والأسلوب",
+      "اقرأها كنص مستقل"
+    ],
+    "cta": "احفظ القائمة",
+    "template": "bento",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 35,
+    "series": "Digital",
+    "style": "Everyday",
+    "hook": "فهرس Word بدون كتابة يدوية",
+    "title": "WORD TIP",
+    "beats": [
+      "استخدم Heading Styles",
+      "References → Table of Contents",
+      "حدّث الفهرس بعد التعديل"
+    ],
+    "cta": "جربها بملف تجريبي",
+    "template": "document",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 36,
+    "series": "Digital",
+    "style": "Everyday",
+    "hook": "ليش الصفحة تطلع فاضية؟",
+    "title": "WORD LAYOUT",
+    "beats": [
+      "أظهر علامات الفقرات",
+      "ابحث عن Page Break زائد",
+      "احذف الفاصل إذا لم تكن بحاجة إليه"
+    ],
+    "cta": "راجع قبل الطباعة",
+    "template": "beforeafter",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 37,
+    "series": "Digital",
+    "style": "Everyday",
+    "hook": "عرضك مزدحم؟",
+    "title": "SLIDE DESIGN",
+    "beats": [
+      "فكرة واحدة في كل شريحة",
+      "حافظ على التسلسل البصري",
+      "استخدم الفراغ لتوضيح العناصر"
+    ],
+    "cta": "أعد تصميم شريحة",
+    "template": "beforeafter",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 38,
+    "series": "Digital",
+    "style": "Everyday",
+    "hook": "من أرقام إلى معنى",
+    "title": "DATA VISUALIZATION",
+    "beats": [
+      "حدد سؤال الرسم",
+      "اختر الرسم المناسب للمقارنة",
+      "ضع وحدات القياس والعنوان"
+    ],
+    "cta": "جربها ببياناتك",
+    "template": "chart",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 39,
+    "series": "Digital",
+    "style": "Everyday",
+    "hook": "Excel: جمع سريع",
+    "title": "EXCEL SUM",
+    "beats": [
+      "=SUM(B2:B10)",
+      "يجمع نطاق الخلايا",
+      "تحقق من أن القيم أرقام"
+    ],
+    "cta": "احفظ الصيغة",
+    "template": "document",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 40,
+    "series": "Digital",
+    "style": "Everyday",
+    "hook": "شنو فرق PDF وWord؟",
+    "title": "FILE FORMATS",
+    "beats": [
+      "Word للتعديل",
+      "PDF لتثبيت العرض غالباً",
+      "احتفظ بالنسخة المصدر"
+    ],
+    "cta": "أرسل الصيغة المطلوبة",
+    "template": "split",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 41,
+    "series": "Digital",
+    "style": "Everyday",
+    "hook": "لا تترك اسم الملف final-final",
+    "title": "FILE ORGANIZATION",
+    "beats": [
+      "Research_v01.docx",
+      "Research_v02.docx",
+      "استخدم رقم نسخة وتاريخ واضح"
+    ],
+    "cta": "رتّب ملفاتك",
+    "template": "timeline",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 42,
+    "series": "Digital",
+    "style": "Everyday",
+    "hook": "لون واحد مو كافي بالرسم",
+    "title": "ACCESSIBLE CHART",
+    "beats": [
+      "استخدم التسميات",
+      "أضف تبايناً واضحاً",
+      "لا تعتمد على اللون وحده"
+    ],
+    "cta": "افحص الرسم بحجم الهاتف",
+    "template": "chart",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 43,
+    "series": "Digital",
+    "style": "Everyday",
+    "hook": "AI يساعدك لكن تحقق",
+    "title": "SMART WORKFLOW",
+    "beats": [
+      "استخدمه للأفكار",
+      "راجع الحقائق والمراجع",
+      "لا ترفع بيانات خاصة"
+    ],
+    "cta": "احفظ هذه القاعدة",
+    "template": "bento",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 44,
+    "series": "Studio",
+    "style": "Elegant",
+    "hook": "من مسودة إلى تقرير احترافي",
+    "title": "WARAQA TRANSFORMATION",
+    "beats": [
+      "عنوان واضح",
+      "تباعد وفهرس منظم",
+      "نتيجة قابلة للقراءة"
+    ],
+    "cta": "اطلب تنسيق ملفك",
+    "template": "beforeafter",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 45,
+    "series": "Studio",
+    "style": "Elegant",
+    "hook": "تصميم شريحة يتنفس",
+    "title": "VISUAL HIERARCHY",
+    "beats": [
+      "قلل النص",
+      "أبرز الفكرة",
+      "اترك فراغاً مدروساً"
+    ],
+    "cta": "راسلنا للتصميم",
+    "template": "bento",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 46,
+    "series": "Studio",
+    "style": "Elegant",
+    "hook": "شنو يعني تصميم متناسق؟",
+    "title": "CONSISTENCY",
+    "beats": [
+      "لونان أساسيان",
+      "نظام عناوين",
+      "محاذاة ومسافات متسقة"
+    ],
+    "cta": "خلي التفاصيل تخدم الفكرة",
+    "template": "collage",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 47,
+    "series": "Studio",
+    "style": "Elegant",
+    "hook": "الملف المرتب يوفر وقت",
+    "title": "OFFICE VALUE",
+    "beats": [
+      "تجد المعلومة بسرعة",
+      "تراجع بسهولة",
+      "تقدم العمل بوضوح"
+    ],
+    "cta": "أرسل احتياجك",
+    "template": "kinetic",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 48,
+    "series": "Studio",
+    "style": "Elegant",
+    "hook": "كتاب واحد وعشرات الأفكار",
+    "title": "BOOK MOTION",
+    "beats": [
+      "غلاف قابل للتعديل",
+      "صفحات عربية وإنجليزية",
+      "توظيف النص في قصة بصرية"
+    ],
+    "cta": "شاهد أعمال ورقة",
+    "template": "book",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 49,
+    "series": "Studio",
+    "style": "Everyday",
+    "hook": "شلون تطلب خدمة من ورقة؟",
+    "title": "WORKFLOW",
+    "beats": [
+      "أرسل وصف العمل",
+      "حدد الصيغة والموعد",
+      "نتفق على التفاصيل قبل التنفيذ"
+    ],
+    "cta": "تواصل @WaraqaOffice",
+    "template": "timeline",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 50,
+    "series": "Studio",
+    "style": "Everyday",
+    "hook": "من جدول إلى Dashboard",
+    "title": "DATA TO DESIGN",
+    "beats": [
+      "نظّم البيانات",
+      "حدد أهم المؤشرات",
+      "أضف مخططاً واضحاً"
+    ],
+    "cta": "أرسل بيانات تجريبية",
+    "template": "chart",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 51,
+    "series": "Studio",
+    "style": "Elegant",
+    "hook": "التدقيق قبل النشر",
+    "title": "LANGUAGE CARE",
+    "beats": [
+      "راجع الإملاء",
+      "اتساق المصطلحات",
+      "قراءة أخيرة للسياق"
+    ],
+    "cta": "اطلب مراجعة نصك",
+    "template": "document",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 52,
+    "series": "Education",
+    "style": "Everyday",
+    "hook": "شلون تذاكر بدون إعادة قراءة بس؟",
+    "title": "ACTIVE RECALL",
+    "beats": [
+      "اقرأ جزءاً قصيراً",
+      "أغلق الكتاب واسترجع",
+      "تحقق من إجابتك"
+    ],
+    "cta": "جربها مع درس اليوم",
+    "template": "timeline",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 53,
+    "series": "Education",
+    "style": "Everyday",
+    "hook": "قسّم وقت المذاكرة",
+    "title": "STUDY SESSION",
+    "beats": [
+      "اختر مهمة واحدة",
+      "حدد مدة مناسبة",
+      "خذ استراحة قصيرة"
+    ],
+    "cta": "لا تجعل المؤقت هدفاً بحد ذاته",
+    "template": "timeline",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 54,
+    "series": "Education",
+    "style": "Everyday",
+    "hook": "خريطة ذهنية للدرس",
+    "title": "MIND MAP",
+    "beats": [
+      "الفكرة الرئيسية بالوسط",
+      "فروع للأفكار",
+      "أمثلة قصيرة تربطها"
+    ],
+    "cta": "ابدأ بخمس دقائق",
+    "template": "bento",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 55,
+    "series": "Education",
+    "style": "Everyday",
+    "hook": "طريقة بسيطة لحفظ مفردات",
+    "title": "VOCABULARY",
+    "beats": [
+      "الكلمة",
+      "مثال في السياق",
+      "اختبر نفسك بعد مدة"
+    ],
+    "cta": "اصنع بطاقة",
+    "template": "card",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 56,
+    "series": "Education",
+    "style": "Everyday",
+    "hook": "شلون تكتب ملاحظة مفيدة؟",
+    "title": "NOTE-TAKING",
+    "beats": [
+      "عنوان واضح",
+      "فكرة رئيسية",
+      "سؤال للمراجعة"
+    ],
+    "cta": "جربها بالمحاضرة",
+    "template": "document",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 57,
+    "series": "Education",
+    "style": "Everyday",
+    "hook": "شنو هدف الدرس الجيد؟",
+    "title": "LEARNING GOAL",
+    "beats": [
+      "استخدم فعلاً واضحاً",
+      "حدد الناتج المطلوب",
+      "فكر كيف تلاحظه أو تقيسه"
+    ],
+    "cta": "طبّقها في نشاط",
+    "template": "card",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 58,
+    "series": "Education",
+    "style": "Everyday",
+    "hook": "التغذية الراجعة مو مجرد درجة",
+    "title": "FEEDBACK",
+    "beats": [
+      "اذكر ما نجح",
+      "حدد نقطة تحسين",
+      "اقترح خطوة قابلة للتنفيذ"
+    ],
+    "cta": "جربها مع طالب",
+    "template": "speech",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 59,
+    "series": "Education",
+    "style": "Everyday",
+    "hook": "قبل الامتحان بيوم",
+    "title": "REVISION",
+    "beats": [
+      "راجع الأولويات",
+      "اختبر نفسك",
+      "اترك وقتاً للنوم"
+    ],
+    "cta": "حضّر أدواتك",
+    "template": "bento",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  },
+  {
+    "id": 60,
+    "series": "Education",
+    "style": "Everyday",
+    "hook": "خلي ملاحظاتك قابلة للبحث",
+    "title": "DIGITAL NOTES",
+    "beats": [
+      "أسماء واضحة",
+      "وسوم حسب الموضوع",
+      "مجلدات منظمة"
+    ],
+    "cta": "رتّب درساً واحداً",
+    "template": "beforeafter",
+    "duration_seconds": 20,
+    "ending": "أفكارك ويا ورقة تتحول حقيقة"
+  }
+]
