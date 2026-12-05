@@ -35,6 +35,11 @@ for pos,power in [((2,-3,3),900),((-3,-1,3),500),((1,3,2),600)]:
     bpy.ops.object.light_add(type="AREA",location=center+Vector(pos)*extent);o=bpy.context.object;o.data.energy=power*extent*extent;o.data.size=3*extent;aim(o,center)
 s.world=bpy.data.worlds.new("Studio");s.world.use_nodes=True;s.world.node_tree.nodes["Background"].inputs[0].default_value=(.5,.56,.48,1);s.world.node_tree.nodes["Background"].inputs[1].default_value=.5
 s.render.engine="CYCLES";s.cycles.samples=16;s.cycles.use_denoising=False;s.render.resolution_x=540;s.render.resolution_y=960;s.render.resolution_percentage=100;s.render.image_settings.file_format="PNG"
+for i in bpy.data.images:
+    if i.source=="FILE" and not i.packed_file and not pathlib.Path(bpy.path.abspath(i.filepath)).exists():
+        matches=list((root/"original").rglob(pathlib.Path(i.filepath).name))
+        if len(matches)==1:
+            i.filepath=str(matches[0].resolve());i.reload()
 missing=[i.filepath for i in bpy.data.images if i.source=="FILE" and not i.packed_file and not pathlib.Path(bpy.path.abspath(i.filepath)).exists()]
 assert not missing,missing
 bpy.ops.file.pack_all();s.frame_set(start);bpy.ops.wm.save_as_mainfile(filepath=str(root/"Quaternius-verified.blend"))
