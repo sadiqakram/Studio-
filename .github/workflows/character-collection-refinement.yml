@@ -1,0 +1,30 @@
+name: Waraqa Character Framing and Garment QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/character-collection-refinement.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  character:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        design: [student,librarian,translator,editor,lecturer,poet,designer,graduate]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy
+          mkdir -p prior asset-out
+          blender -b -t 4 --python-exit-code 1 --python exclusive-assets/expanded-collection/build_collection.py -- prior asset-out character ${{ matrix.design }}
+          python3 -c 'import json,pathlib; p=pathlib.Path("asset-out"); r=json.load(open(p/"report.json")); assert r["bones"]==17 and r["pose_change_verified"] and not r["missing_textures"]; assert len(list(p.glob("pose-*.png")))==2'
+          cp exclusive-assets/expanded-collection/build_collection.py asset-out/
+          cp exclusive-assets/academic-sets/build_sets.py asset-out/shared-rig-source.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refined-${{ matrix.design }}
+          path: asset-out/
