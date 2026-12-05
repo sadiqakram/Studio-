@@ -52,7 +52,7 @@ if not errors:
     report=subprocess.run(["ffmpeg","-hide_banner","-i",str(p),"-af","loudnorm=I=-16:TP=-1.5:LRA=8:print_format=json","-f","null","-"],capture_output=True,text=True,check=True)
     (out/"loudness.txt").write_text(report.stderr)
     # mobile speaker proxy mono, band-limited; not a human listening review
-    ff("-i",p,"-af","highpass=f=180,lowpass=f=7000","-ac","1",out/"mobile-preview.mp3")
+    ff("-i",p,"-af","aformat=channel_layouts=mono,highpass=f=180,lowpass=f=7000,volume=-3dB,alimiter=limit=0.8:level=false","-ar","44100","-c:a","libmp3lame","-b:a","128k",out/"mobile-preview.mp3")
 (out/"report.json").write_text(json.dumps({"imported":len(entries),"errors":errors,"mixed":(out/"master.m4a").exists()},indent=2))
 print((out/"report.json").read_text())
 if errors:raise SystemExit(1)
