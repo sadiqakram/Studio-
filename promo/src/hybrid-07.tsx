@@ -33,9 +33,9 @@ function Hybrid({logo=false}:{logo?:boolean}){
  </div>
  <div style={{...pos(60,580,960),height:850,background:tone,borderRadius:46,overflow:'hidden'}}>
  <div style={{position:'absolute',left:22,bottom:34,width:425,height:160,background:C.cream,borderRadius:'50%',opacity:.55}}/>
- <TeacherLayer frame={f} left={-22} top={76} width={480}/>
+ <TeacherLayer frame={f} left={24} top={116} width={422}/>
  <div style={{...pos(466,108,448),background:C.white,borderRadius:30,padding:'34px 21px',boxSizing:'border-box',opacity:q,transform:'translateY('+((1-q)*32)+'px)'}}>
- {isHook?<><E size={48}>I have studied</E><div style={{height:3,background:C.sage,margin:'32px 0'}}/><A size={41}>شلون نكمل الجملة؟</A></>:recap?<><E size={50}>since</E><A size={40}>نقطة البداية</A><div style={{height:3,background:C.sage,margin:'28px 0'}}/><E size={50}>for</E><A size={40}>المدة</A></>:<><E size={55}>{phase===1?'since Monday':'for three days'}</E><div style={{height:3,background:tone,margin:'34px 0'}}/><A size={43}>{phase===1?'منذ الاثنين':'لمدة ثلاثة أيام'}</A></>}
+ {isHook?<><E size={46}>I have studied</E><div style={{height:3,background:C.sage,margin:'32px 0'}}/><A size={41}>شلون نكمل الجملة؟</A></>:recap?<><E size={50}>since</E><A size={40}>نقطة البداية</A><div style={{height:3,background:C.sage,margin:'28px 0'}}/><E size={50}>for</E><A size={40}>المدة</A></>:<><E size={55}>{phase===1?'since Monday':'for three days'}</E><div style={{height:3,background:tone,margin:'34px 0'}}/><A size={43}>{phase===1?'منذ الاثنين':'لمدة ثلاثة أيام'}</A></>}
  </div>
  {!isHook&&!recap&&<svg viewBox="0 0 440 135" style={{position:'absolute',left:462,top:555,width:448}}><line x1="20" y1="60" x2="410" y2="60" stroke={C.ink} strokeWidth="5" strokeLinecap="round"/>{phase===1?<><circle cx="105" cy="60" r={12+5*Math.sin(f*.12)**2} fill={C.ink}/><path d="M105 22V45" stroke={C.ink} strokeWidth="4"/><text x="105" y="17" fill={C.ink} fontSize="19" textAnchor="middle" fontFamily={EN}>MON</text></>:<><rect x="62" y="40" width={300*q} height="40" rx="19" fill={C.olive}/>{[62,162,262,362].map(x=><circle key={x} cx={x} cy="60" r="6" fill={C.ink}/>)}</>}<text x="400" y="111" textAnchor="end" fill={C.ink} fontSize="19" fontFamily={EN}>NOW</text></svg>}
  </div>
