@@ -1,0 +1,99 @@
+name: Complete Waraqa Exclusive Asset Collection
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'exclusive-assets/expanded-collection/build_collection.py'
+      - '.github/workflows/exclusive-collection.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  asset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {kind: character, design: student}
+          - {kind: character, design: librarian}
+          - {kind: character, design: translator}
+          - {kind: character, design: editor}
+          - {kind: character, design: lecturer}
+          - {kind: character, design: poet}
+          - {kind: character, design: designer}
+          - {kind: character, design: graduate}
+          - {kind: environment, design: translation}
+          - {kind: environment, design: lecture}
+          - {kind: environment, design: reading}
+          - {kind: environment, design: digital}
+          - {kind: environment, design: workshop}
+          - {kind: environment, design: archive}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: matrix.kind == 'environment'
+        with:
+          name: academic-set-prestige
+          run-id: 47507470785
+          github-token: ${{ github.token }}
+          path: prior
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy python3-pil
+          mkdir -p asset-out prior
+          blender -b -t 4 --python-exit-code 1 --python exclusive-assets/expanded-collection/build_collection.py -- prior asset-out ${{ matrix.kind }} ${{ matrix.design }}
+          /usr/bin/python3 - <<'PY'
+          import json,pathlib
+          from PIL import Image
+          r=json.load(open("asset-out/report.json"))
+          assert not r["missing_textures"] and r["mesh_count"]>10
+          if r["kind"]=="character":assert r["bones"]==17 and r["pose_change_verified"]
+          for p in pathlib.Path("asset-out").glob("pose-*.png"):
+              with Image.open(p) as im:assert im.size==(540,960);im.verify()
+          assert (pathlib.Path("asset-out")/(r["id"]+".blend")).stat().st_size>10000
+          print("PASS native file and actual render")
+          PY
+          cp exclusive-assets/expanded-collection/build_collection.py asset-out/
+          cp exclusive-assets/academic-sets/build_sets.py asset-out/shared-rig-source.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exclusive-${{ matrix.design }}
+          path: asset-out/
+  contact:
+    needs: asset
+    runs-on: ubuntu-24.04
+    if: always()
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: exclusive-*
+          path: collection
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y python3-pil
+          mkdir -p overview
+          /usr/bin/python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image,ImageDraw,ImageFont
+          import json
+          root=Path("collection");out=Path("overview")
+          records=[json.loads(p.read_text()) for p in root.glob("*/report.json") if (p.parent/"pose-01.png").is_file()]
+          for kind,count in [("character",8),("environment",6)]:
+              rows=[r for r in records if r["kind"]==kind]
+              sheet=Image.new("RGB",(1080,((len(rows)+2)//3 or 1)*666),(247,239,225));d=ImageDraw.Draw(sheet)
+              font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",18)
+              for i,r in enumerate(sorted(rows,key=lambda r:r["id"])):
+                  im=Image.open(root/("exclusive-"+r["id"])/"pose-01.png").convert("RGB").resize((360,640),Image.Resampling.LANCZOS)
+                  x=(i%3)*360;y=(i//3)*666;sheet.paste(im,(x,y));d.text((x+8,y+642),r["label"],font=font,fill=(36,62,48))
+              sheet.save(out/(kind+"-contact.jpg"),quality=92)
+          (out/"report.json").write_text(json.dumps(records,indent=2))
+          assert len(records)==14,("successful outputs",len(records))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expanded-collection-overview
+          path: overview/
