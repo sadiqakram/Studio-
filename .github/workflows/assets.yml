@@ -1,0 +1,33 @@
+name: WaraqaOffice Asset Library
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'asset-library/**'
+      - '.github/workflows/assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install audio tools and open icons
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install numpy librosa soundfile
+          git clone --depth 1 https://github.com/lucide-icons/lucide.git lucide-upstream
+      - name: Import and verify reusable assets
+        run: python asset-library/build.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: waraqa-asset-library
+          path: asset-out/
+          if-no-files-found: error
