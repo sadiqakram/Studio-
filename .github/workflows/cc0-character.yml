@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   validate:
     runs-on: ubuntu-24.04
@@ -15,7 +16,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy
-      - run: python3 exclusive-assets/character-sources/import_human.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: cc0-skinned-human
+          run-id: 47507372179
+          github-token: ${{ github.token }}
+          path: character-out
       - run: blender -b -Y -t 4 --python-exit-code 1 --python exclusive-assets/character-sources/verify_human.py -- character-out
       - uses: actions/upload-artifact@v4
         if: always()
