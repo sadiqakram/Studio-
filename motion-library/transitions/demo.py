@@ -42,7 +42,7 @@ for i,name in enumerate(NAMES,1):
         for f in range(60):
             # 0.5s A, 1s transition, 0.5s B. Source motion continues throughout.
             z=max(0,min(1,(f-15)/29))
-            yield decorate(transition(x[f%len(x)],y[f%len(y)],z,name),name,i)
+            yield decorate(transition(x[round(f*(len(x)-1)/59)],y[round(f*(len(y)-1)/59)],z,name),name,i)
     path=out/(name+".mp4");write(path,frames())
     m=json.loads(sp.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(path)]))
     v=m["streams"][0];assert (v["width"],v["height"],v["r_frame_rate"])==(W,H,"30/1")
