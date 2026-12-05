@@ -24,3 +24,14 @@ Cream #F6EFE3, sage #A9BBA2, olive #657D63, forest #304D40, muted peach #E6AD88;
 - Kenney audio: CC0 files imported via the Open Game SFX Index mirror because the direct ZIP URLs returned non-ZIP pages. Original pack provenance retained. Mirror attribution file included.
 - "Prestige" is a curated art-direction label, not a premium paid license or guarantee of subjective quality. Inspect assets in the context of the composition.
 - Specific Storyset and Poly Haven assets are listed in sources.json for project-specific selection; not bulk-mirrored. Paid stock, Lottie, and real recorded music require asset-level rights checks.
+
+## Phase 1 — photorealistic and literary expansion
+[Visual Expansion workflow](https://github.com/sadiqakram/Studio-/actions/workflows/visual-expansion.yml) builds a separate `waraqa-visual-expansion` artifact: four photorealistic Poly Haven model sets (books, binder notebook, stationery), three ambientCG PBR material packs, and six Met Open Access manuscript works. Models use glTF, external geometry and textures checked against actual glTF references; museum files are checked against the item's public-domain flag. See report.json for actual successful imports, failures and catalog.json for per-asset provenance and hashes. Powered by Poly Haven. Original artist metadata remains with historical art; do not misidentify the artwork or its period. The artifact is not a permanent binary mirror. The original 6,250-file starter bundle is unaffected.
+
+### Project-specific sources (not imported)
+- [Pexels](https://www.pexels.com/license/) — actual study, library, office and university footage; project use under its license, no raw stock redistribution.
+- [Unsplash](https://unsplash.com/license) — photography for editorial compositions; comply with the license and no competing library.
+- [3Dicons](https://3dicons.co/) — CC0 visual assets; select relevant editable models, not only rendered icons.
+- [Sketchfab](https://sketchfab.com/) — individually licensed models, check rights for commercial use and attribution.
+- [Smithsonian Open Access](https://www.si.edu/openaccess) — CC0-marked historical objects; check each record.
+- [Rive](https://rive.app/) — animation/rig runtime and community projects; each community asset's permissions must be checked.
