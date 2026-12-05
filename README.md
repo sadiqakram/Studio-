@@ -1,6 +1,8 @@
 # WaraqaOffice Motion Studio
 
-Editable Arabic/English motion graphics in the WaraqaOffice **كيكة عمل** style. Use this repository for synthetic examples and non-sensitive brand assets only: it is public.
+Continue the existing Studio through the [handoff](handoff/START-HERE.md), [working map](handoff/STUDIO-MAP.md), and [verified development ledger](ROADMAP-STATUS.md). The [collection index](asset-library/collections.json) connects reusable sources to recoverable native assets, proofs and runtime evidence. Previous technical demos are preserved; they are not approved artistic benchmarks.
+
+Editable Arabic/English creative production for WaraqaOffice, with **Elegant & Prestige** and **Everyday & Educational** directions. Use this repository for synthetic examples and non-sensitive brand assets only: it is public.
 
 ## Render or verify from GitHub
 
