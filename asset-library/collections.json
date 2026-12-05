@@ -388,6 +388,18 @@
       "artistic_approval": "technical fixture only",
       "status": "CI pass; downloaded and notice/frame hashes independently verified",
       "supersedes": 15930074912
+    },
+    {
+      "id": "phase2-recorded-audio",
+      "artifact_id": 15924996372,
+      "run_id": 47501264952,
+      "source_directory": "sound-library/",
+      "url": "https://github.com/sadiqakram/Studio-/actions/runs/47501264952/artifacts/15924996372",
+      "archive_sha256": "a9d0e3ded28ef2bc13b0e5e4ec1b8ead078d552cc97257b4676a84cfe04f502a",
+      "archive_bytes": 26163059,
+      "expires_at": "2027-03-05T08:51:56Z",
+      "artistic_approval": "human listening outstanding",
+      "status": "original source recordings required by existing productions; retain item-level credits"
     }
   ]
 }

@@ -10,7 +10,7 @@ The existing repository remains the source of truth. Read START-HERE.md, AGENTS.
 | Per-file rights and selection | [Asset guide](../asset-library/README.md), sources.json, and the recovered artifact catalogs |
 | Existing editorial benchmark | [TIME IN TYPE](../productions/time-in-type/); direction still awaiting owner approval |
 | Preserve prior V2 films | [revision-films.tsx](../promo/src/revision-films.tsx), revision-reel-11 and revision-reel-18 artifacts |
-| Approved-for-development text bank | [Content bank](../content-calendar/); reviewed text is not rendered creative approval |
+| Reviewed text bank | [Content bank](../content-calendar/); reviewed text is not rendered creative approval |
 | Native scenes and rigs | [Academic sets](../exclusive-assets/academic-sets/), [expanded collection](../exclusive-assets/expanded-collection/) |
 | Reusable motion techniques | [Motion library](../motion-library/), [frame-controlled runtime](../studio-runtime/) |
 | Recorded audio and alignment | [Sound library](../sound-library/); human listening remains outstanding |
