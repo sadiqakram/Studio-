@@ -1,0 +1,61 @@
+name: Waraqa Hybrid Reel 07
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'promo/src/hybrid-07.tsx'
+      - '.github/workflows/hybrid-07.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: shot-teacher-cutout
+          run-id: 47508905803
+          github-token: ${{ github.token }}
+          path: cutout
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase2-recorded-audio
+          run-id: 47501264952
+          github-token: ${{ github.token }}
+          path: sound
+      - name: Prepare and mix licensed audio to the new timeline
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-noto-core fonts-inter libnss3 libgbm1 libasound2t64
+          mkdir -p promo/public/hybrid/teacher promo/hybrid-out/qa
+          cp cutout/motion/*.png promo/public/hybrid/teacher/
+          cp sound/CREDITS.md promo/hybrid-out/
+          printf '%s\n' 'Original WaraqaOffice 3D teacher, rig and animation. Rendered transparent PNG sequence from verified shot library.' >> promo/hybrid-out/CREDITS.md
+          ffmpeg -v error -y -ss 24 -i sound/recordings/life-is.mp3 -i sound/recordings/paper.mp3 -i sound/recordings/book.mp3 -filter_complex "[0:a]atrim=duration=14,asetpts=PTS-STARTPTS,volume=-9dB,afade=t=out:st=12.8:d=1.2[a];[1:a]atrim=duration=0.8,asetpts=PTS-STARTPTS,volume=-10dB,adelay=2300:all=1[b];[1:a]atrim=start=0.4:duration=0.7,asetpts=PTS-STARTPTS,volume=-11dB,adelay=5300:all=1[c];[2:a]atrim=duration=0.9,asetpts=PTS-STARTPTS,volume=-12dB,adelay=11000:all=1[d];[a][b][c][d]amix=inputs=4:normalize=0,atrim=duration=14,loudnorm=I=-17:TP=-2:LRA=8,alimiter=limit=0.75:level=false" -ar 48000 -ac 2 -c:a aac -b:a 192k promo/public/hybrid/master.m4a
+      - name: Render hybrid production proof
+        working-directory: promo
+        run: |
+          npm install
+          npx remotion browser ensure
+          npx remotion render src/hybrid-07.tsx Hybrid07 hybrid-out/Waraqa-Hybrid07-proof.mp4 --concurrency=3 --codec=h264 --crf=18
+          ffmpeg -v error -i hybrid-out/Waraqa-Hybrid07-proof.mp4 -f null -
+          ffprobe -v error -show_format -show_streams -of json hybrid-out/Waraqa-Hybrid07-proof.mp4 > hybrid-out/metadata.json
+          python3 -c 'import json; x=json.load(open("hybrid-out/metadata.json")); v=next(s for s in x["streams"] if s["codec_type"]=="video"); assert (v["width"],v["height"],v["r_frame_rate"])==(1080,1920,"30/1"); assert abs(float(x["format"]["duration"])-14)<.2; assert any(s["codec_type"]=="audio" for s in x["streams"])'
+          for sec in 1 3 5 6 8 9 10 12 13; do ffmpeg -v error -ss "$sec" -i hybrid-out/Waraqa-Hybrid07-proof.mp4 -frames:v 1 -vf scale=360:640 hybrid-out/qa/frame-$sec.png; done
+          ffmpeg -hide_banner -i hybrid-out/Waraqa-Hybrid07-proof.mp4 -af loudnorm=I=-17:TP=-2:LRA=8:print_format=json -f null - 2> hybrid-out/loudness.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hybrid-07
+          path: |
+            promo/hybrid-out/
+            promo/src/hybrid-07.tsx
+            promo/src/arabic-components.tsx
+            promo/public/hybrid/
+            promo/package*.json
