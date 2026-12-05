@@ -11,8 +11,9 @@
 import {gsapTrack,lottieTrack,createFrameClock} from './runtime.mjs';
 import {animationData} from './fixture.mjs';
 try{
- const g=gsapTrack(t=>{t.fromTo("#dot",{scale:.35,opacity:.2},{scale:1,opacity:1,duration:1.95,ease:"power3.inOut"},0);
- t.fromTo("#rule",{scaleX:0},{scaleX:1,duration:1.95,ease:"power2.inOut"},0)});
+ window.gsap.set("#dot",{xPercent:-50,yPercent:-50,force3D:false});
+ const g=gsapTrack(t=>{t.fromTo("#dot",{scale:.35,opacity:.2},{scale:1,opacity:1,duration:1.95,ease:"power3.inOut",force3D:false},0);
+ t.fromTo("#rule",{scaleX:0},{scaleX:1,duration:1.95,ease:"power2.inOut",force3D:false},0)});
  const l=await lottieTrack(document.querySelector("#lottie"),animationData);
  window.clock=createFrameClock({fps:30,tracks:[g,l]});
  window.clock.seek(0); window.ready=true;
