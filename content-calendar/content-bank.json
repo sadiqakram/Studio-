@@ -102,9 +102,9 @@
     "hook": "فرق بين since وfor",
     "title": "TIME MARKERS",
     "beats": [
-      "since Monday = منذ الاثنين",
-      "for three days = لمدة ثلاثة أيام",
-      "since نقطة بداية؛ for مدة"
+      "since Monday\nمنذ الاثنين",
+      "for three days\nلمدة ثلاثة أيام",
+      "since = نقطة البداية\nfor = المدة"
     ],
     "cta": "احفظها",
     "template": "timeline",
