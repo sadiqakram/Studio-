@@ -1,0 +1,33 @@
+name: Complete Waraqa Motion Catalog
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'motion-library/catalog/**'
+      - '.github/workflows/motion-catalog.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [transition, arabic]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-opencv python3-pil fonts-noto-core fonts-dejavu-core libraqm0
+          mkdir -p catalog-out
+          cp motion-library/transitions/transitions.py motion-library/catalog/base_transitions.py
+          /usr/bin/python3 motion-library/catalog/render_catalog.py catalog-out ${{ matrix.kind }}
+          cp motion-library/catalog/*.py catalog-out/
+          printf '%s\n' 'Original WaraqaOffice editable motion components. Noto Sans Arabic and DejaVu installed from distribution packages; no font files redistributed. Silent test assets, not publication Reels.' > catalog-out/CREDITS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: completed-${{ matrix.kind }}-catalog
+          path: catalog-out/
