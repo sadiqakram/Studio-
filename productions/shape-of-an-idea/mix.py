@@ -1,7 +1,12 @@
 from pathlib import Path
 import subprocess as sp,json,re
 ROOT=Path(__file__).resolve().parent;A=ROOT/'assets';O=ROOT/'out'
-def run(args):return sp.run(args,check=True,stdout=sp.PIPE,stderr=sp.PIPE,text=True)
+def run(args):
+ result=sp.run(args,stdout=sp.PIPE,stderr=sp.PIPE,text=True)
+ if result.returncode:
+  print(result.stderr)
+  result.check_returncode()
+ return result
 # Continuous licensed music, then restrained physical cues; all source files recovered from prior CI.
 args=['ffmpeg','-y','-v','warning','-ss','8','-i',str(A/'life-is.mp3'),'-i',str(A/'paper.mp3'),'-i',str(A/'writing.mp3'),'-i',str(A/'book.mp3')]
 analysis=json.loads((O/'audio-analysis.json').read_text())
@@ -9,10 +14,10 @@ gain=lambda name: str(analysis['sources'][name]['gain'])
 filters=[
  f"[0:a]atrim=duration=23,asetpts=PTS-STARTPTS,volume={gain('life-is.mp3')},afade=t=in:d=1.8,afade=t=out:st=20:d=3[bed]",
  '[1:a]asplit=2[p1][p2]',
- f"[p1]atrim=duration=1.2,asetpts=PTS-STARTPTS,highpass=f=160,lowpass=f=7000,volume={gain('paper.mp3')},afade=t=in:d=.1,afade=t=out:st=.7:d=.5,adelay=550|550[a]",
- f"[p2]atrim=duration=1.5,asetpts=PTS-STARTPTS,highpass=f=160,lowpass=f=7000,volume={gain('paper.mp3')},afade=t=in:d=.12,afade=t=out:st=1:d=.5,adelay=14400|14400[b]",
- f"[2:a]atrim=duration=3,asetpts=PTS-STARTPTS,highpass=f=200,lowpass=f=5500,volume={gain('writing.mp3')},afade=t=in:d=.3,afade=t=out:st=2.4:d=.6,adelay=4800|4800[c]",
- f"[3:a]atrim=duration=1.2,asetpts=PTS-STARTPTS,highpass=f=120,lowpass=f=6000,volume={gain('book.mp3')},afade=t=in:d=.08,afade=t=out:st=.7:d=.5,adelay=16300|16300[d]",
+ f"[p1]atrim=duration=1.2,asetpts=PTS-STARTPTS,highpass=f=160,lowpass=f=7000,volume={gain('paper.mp3')},afade=t=in:d=0.1,afade=t=out:st=0.7:d=0.5,adelay=550|550[a]",
+ f"[p2]atrim=duration=1.5,asetpts=PTS-STARTPTS,highpass=f=160,lowpass=f=7000,volume={gain('paper.mp3')},afade=t=in:d=0.12,afade=t=out:st=1:d=0.5,adelay=14400|14400[b]",
+ f"[2:a]atrim=duration=3,asetpts=PTS-STARTPTS,highpass=f=200,lowpass=f=5500,volume={gain('writing.mp3')},afade=t=in:d=0.3,afade=t=out:st=2.4:d=0.6,adelay=4800|4800[c]",
+ f"[3:a]atrim=duration=1.2,asetpts=PTS-STARTPTS,highpass=f=120,lowpass=f=6000,volume={gain('book.mp3')},afade=t=in:d=0.08,afade=t=out:st=0.7:d=0.5,adelay=16300|16300[d]",
  '[bed][a][b][c][d]amix=inputs=5:duration=first:normalize=0,aresample=48000[mix]']
 run(args+['-filter_complex',';'.join(filters),'-map','[mix]','-ac','2',str(O/'mix.wav')])
 measure=run(['ffmpeg','-hide_banner','-i',str(O/'mix.wav'),'-af','loudnorm=I=-16:TP=-2:LRA=7:print_format=json','-f','null','-'])

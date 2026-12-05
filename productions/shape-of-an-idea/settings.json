@@ -6,5 +6,6 @@
   "width": 1080,
   "height": 1920,
   "skipFontComparison": true,
-  "analyzeAudio": true
+  "analyzeAudio": true,
+  "reuseVisualRun": 47551866682
 }

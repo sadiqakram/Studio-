@@ -10,3 +10,5 @@ Node 22, FFmpeg and Python 3 are required. Run npm ci, npx playwright install ch
 To recover inputs on a new machine, the GitHub workflow retrieves the two original verified artifact collections before prepare.py checks their source hashes. Existing production sources are untouched.
 
 The paper deformation is an art-directed 3D surface, not a physical paper simulation. Fictional page copy is composed for this benchmark; it is not a client document or a Word before/after. Human listening and owner artistic approval are still required for publication.
+
+The CI-only reuseVisualRun setting reuses the completed picture while finishing audio. Remove that setting for a new visual revision. The workflow rejects reuse when scene.mjs or index.html differs from the preserved render. Local npm run render always renders the current sources.
