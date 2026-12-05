@@ -16,20 +16,21 @@ try{
  await page.waitForFunction(()=>window.ready||window.initError);
  assert.equal(await page.evaluate(()=>window.initError),undefined);
  async function shot(f){
-  await page.evaluate(f=>window.clock.seek(f),f);
+  await page.evaluate(async f=>{window.clock.seek(f);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));},f);
   return await page.screenshot({omitBackground:true,animations:"allow"});
  }
  const order=[0,17,59,17,0,41,59,41];
  const hashes={};const observations=[];
  for(const f of order){
    const b=await shot(f);const h=hash(b);
+   await writeFile(output+"/seek-"+observations.length+"-"+f+".png",b);
    if(hashes[f])assert.equal(h,hashes[f],"Non-deterministic repeat at "+f);
    hashes[f]=h; observations.push({frame:f,sha256:h});
  }
  assert.equal(new Set(Object.values(hashes)).size,4,"Every sampled time should differ");
  // Test each engine separately, not only the combined pixel output.
  async function states(f){
-  await page.evaluate(f=>window.clock.seek(f),f);
+  await page.evaluate(async f=>{window.clock.seek(f);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));},f);
   return await page.evaluate(()=>({
     gsap:document.querySelector("#rule").style.transform,
     lottie:Array.from(document.querySelectorAll("#lottie svg path")).map(p=>[p.getAttribute("d"),p.getAttribute("stroke-dasharray"),p.getAttribute("stroke-dashoffset")])
